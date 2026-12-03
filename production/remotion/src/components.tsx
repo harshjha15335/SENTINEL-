@@ -102,7 +102,10 @@ export const DesktopShot: React.FC<{ src: string; startFrom: number; cam: Cam; s
   // (legacy keyframes authored for the old tall crop are compressed to 1–1.6) so content stays readable in context.
   const f = useCurrentFrame();
   const c = camAt(f, cam);
-  const s = Math.min(1.6, Math.max(1, 1 + (c.s - 1) * 0.5));
+  // Never crop the page: content is always shown whole (s = 1). Legacy camera zoom only drives a
+  // subtle whole-card scale (0.96–1.0), so motion stays without cutting off any part of the screen.
+  const s = 1;
+  const cardScale = 0.96 + 0.04 * Math.min(1, Math.max(0, (c.s - 1) / 0.8));
   const { x, y, rx, ry } = c;
   const base = Math.max(frameH / srcH, frameW / srcW);
   const scale = base * s;
@@ -111,7 +114,7 @@ export const DesktopShot: React.FC<{ src: string; startFrom: number; cam: Cam; s
   const bar = chrome ? 42 : 0;
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', perspective: 2400 }}>
-      <div style={{ width: frameW, height: frameH + bar, borderRadius: 22, overflow: 'hidden', position: 'relative', transform: `translateY(${cy}px) rotateX(${rx}deg) rotateY(${ry * 0.6}deg)`,
+      <div style={{ width: frameW, height: frameH + bar, borderRadius: 22, overflow: 'hidden', position: 'relative', transform: `translateY(${cy}px) scale(${cardScale}) rotateX(${rx}deg) rotateY(${ry * 0.6}deg)`,
         boxShadow: '0 50px 120px rgba(6,2,24,.7), 0 0 0 1.5px rgba(201,182,255,.45), 0 0 80px rgba(117,71,235,.35)', background: '#f6f2ff' }}>
         {chrome && (
           <div style={{ height: bar, display: 'flex', alignItems: 'center', gap: 9, padding: '0 16px', background: '#1a1033', borderBottom: '1px solid rgba(201,182,255,.25)' }}>
@@ -133,11 +136,15 @@ export const DesktopShot: React.FC<{ src: string; startFrom: number; cam: Cam; s
 // ---------- Mobile recording (exact 1080x1920) full-frame or framed ----------
 export const MobileShot: React.FC<{ src: string; startFrom: number; zoom?: [number, number][]; framed?: number; playbackRate?: number; originY?: number }> = ({ src, startFrom, zoom = [[0, 1]], framed = 0, playbackRate = 1, originY = 50 }) => {
   const f = useCurrentFrame();
-  const s = kf(f, zoom);
+  // Never crop the screen: full-bleed recordings are exactly 1080x1920, so content scale stays 1.
+  // The legacy zoom keyframes drive only a subtle whole-card scale (0.96–1.0) on framed shots.
+  const z = kf(f, zoom); const s = 1;
   const inset = framed; // 0 = full-bleed; >0 = floating phone card margin in px
+  const w = 1080 - 2 * inset, h = w * 16 / 9, top = (1920 - h) / 2;
+  const cardScale = inset ? 0.96 + 0.04 * Math.min(1, Math.max(0, (z - 1) / 0.1)) : 1;
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ position: 'absolute', left: inset, right: inset, top: inset * 1.4, bottom: inset * 1.4, overflow: 'hidden', borderRadius: inset ? 54 : 0,
+      <div style={{ position: 'absolute', left: inset, width: w, top, height: h, overflow: 'hidden', borderRadius: inset ? 54 : 0, transform: `scale(${cardScale})`,
         boxShadow: inset ? '0 50px 120px rgba(6,2,24,.7), 0 0 0 2px rgba(201,182,255,.5), 0 0 90px rgba(117,71,235,.35)' : undefined }}>
         <OffthreadVideo src={staticFile(src)} startFrom={startFrom} muted playbackRate={playbackRate}
           style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${s})`, transformOrigin: `50% ${originY}%` }} />

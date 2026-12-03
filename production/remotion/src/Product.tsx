@@ -169,11 +169,11 @@ export const Control: React.FC = () => (
     {/* V3 — guarded actions + sandbox gateway */}
     <Shot from={480} dur={120} outKind="none">
       <Split
-        a={<DesktopShot src="media/d09_refunds_disputes.mp4" frameW={1000} frameH={625} cy={-40} startFrom={s(1.5)} playbackRate={1.3} cam={[{ f: 0, s: 1.55, x: 760, y: 420, ry: -4 }, { f: 120, s: 1.65, x: 780, y: 440, ry: 2 }]} />}
-        b={<DesktopShot src="media/d11_settings_redacted.mp4" frameW={1000} frameH={625} cy={-20} startFrom={s(0.8)} playbackRate={1} cam={[{ f: 0, s: 1.65, x: 900, y: 500, ry: 4 }, { f: 120, s: 1.75, x: 880, y: 520, ry: -2 }]} />}
+        a={<DesktopShot src="media/d09_refunds_disputes.mp4" frameW={900} frameH={562} cy={-40} startFrom={s(1.5)} playbackRate={1.3} cam={[{ f: 0, s: 1.55, x: 760, y: 420, ry: -4 }, { f: 120, s: 1.65, x: 780, y: 440, ry: 2 }]} />}
+        b={<DesktopShot src="media/d11_settings_redacted.mp4" frameW={900} frameH={562} cy={-60} startFrom={s(0.8)} playbackRate={1} cam={[{ f: 0, s: 1.65, x: 900, y: 500, ry: 4 }, { f: 120, s: 1.75, x: 880, y: 520, ry: -2 }]} />}
       />
-      <Callout at={10} x={60} y={790} width={700} tag="Guarded" title="Refunds need approval. Dispute submission disabled." />
-      <Callout at={22} x={1020} y={1690} align="right" width={640} tag="PayPal" title="Sandbox only." sub="Live PayPal mode intentionally unavailable" />
+      <Callout at={10} x={80} y={760} width={700} tag="Guarded" title="Refunds need approval. Dispute submission disabled." />
+      <Callout at={22} x={1000} y={1560} align="right" width={640} tag="PayPal" title="Sandbox only." sub="Live PayPal mode intentionally unavailable" />
     </Shot>
   </AbsoluteFill>
 );
