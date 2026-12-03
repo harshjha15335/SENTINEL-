@@ -1,0 +1,13 @@
+# Heavy / reproducible media stays out of git
+remotion/node_modules/
+remotion/public/media/
+assets/raw/
+assets/processed/*.mp4
+assets/audio/**/*.wav
+website-recordings/**/*.mp4
+website-recordings/explore/state.json
+exports/*.mp4
+exports/qa/
+reports/skill-audit/*/
+*.log
+website-recordings/explore/d_settings.png

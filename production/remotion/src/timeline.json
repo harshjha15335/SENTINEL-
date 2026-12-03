@@ -1,0 +1,98 @@
+{
+ "fps": 30,
+ "duration": 120.0,
+ "bpm": 100,
+ "frames": {
+  "hook": 0,
+  "rewind": 132,
+  "order": 161,
+  "phone": 347,
+  "receipts": 437,
+  "arjun": 677,
+  "screen": 887,
+  "logo": 977,
+  "product": 1065,
+  "intel": 2250,
+  "control": 2910,
+  "final": 3360,
+  "endcard": 3465,
+  "end": 3600
+ },
+ "cues": {
+  "hook": 0.0,
+  "rewind": 4.4,
+  "order": 5.3667,
+  "phone": 11.5667,
+  "receipts": 14.5667,
+  "arjun": 22.5667,
+  "screen": 29.5667,
+  "logo": 32.5667,
+  "product": 35.5,
+  "intel": 75.0,
+  "control": 97.0,
+  "final": 112.0,
+  "endcard": 115.5,
+  "end": 120.0
+ },
+ "dialogue": [
+  {
+   "id": "hook",
+   "src": "A_ananya_order.mp4",
+   "srcStart": 10.6,
+   "at": 0.0,
+   "speaker": "Ananya",
+   "lines": [
+    [
+     11.26,
+     14.5,
+     "Wait\u2026 why does this feel off?"
+    ]
+   ]
+  },
+  {
+   "id": "order",
+   "src": "A_ananya_order.mp4",
+   "srcStart": 0.8,
+   "at": 5.3667,
+   "speaker": "Ananya",
+   "lines": [
+    [
+     3.16,
+     5.92,
+     "Another order? Today\u2019s looking good!"
+    ]
+   ]
+  },
+  {
+   "id": "receipts",
+   "src": "B_ananya_receipts.mp4",
+   "srcStart": 0.3,
+   "at": 14.5667,
+   "speaker": "Ananya",
+   "lines": [
+    [
+     2.38,
+     4.9,
+     "Wait, how am I supposed to check all of this?"
+    ]
+   ]
+  },
+  {
+   "id": "arjun",
+   "src": "C_arjun_sentinel.mp4",
+   "srcStart": 0.0,
+   "at": 22.5667,
+   "speaker": "Arjun",
+   "lines": [
+    [
+     3.2,
+     4.98,
+     "That\u2019s where Sentinel comes in."
+    ]
+   ]
+  }
+ ],
+ "whooshes": [],
+ "clicks": [],
+ "ticks": []
+}

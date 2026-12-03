@@ -1,0 +1,259 @@
+{
+ "/home/user/SENTINEL-/production/assets/audio/dialogue/gemini_36290253.wav": [
+  {
+   "s": 2.38,
+   "e": 4.9,
+   "t": "Wait, how am I supposed to check all of this?",
+   "words": [
+    [
+     2.38,
+     2.82,
+     " Wait,"
+    ],
+    [
+     3.18,
+     3.52,
+     " how"
+    ],
+    [
+     3.52,
+     3.62,
+     " am"
+    ],
+    [
+     3.62,
+     3.72,
+     " I"
+    ],
+    [
+     3.72,
+     3.92,
+     " supposed"
+    ],
+    [
+     3.92,
+     4.16,
+     " to"
+    ],
+    [
+     4.16,
+     4.38,
+     " check"
+    ],
+    [
+     4.38,
+     4.58,
+     " all"
+    ],
+    [
+     4.58,
+     4.68,
+     " of"
+    ],
+    [
+     4.68,
+     4.9,
+     " this?"
+    ]
+   ]
+  }
+ ],
+ "/home/user/SENTINEL-/production/assets/audio/dialogue/gemini_865740b7.wav": [
+  {
+   "s": 3.16,
+   "e": 5.92,
+   "t": "Another order? Today's looking good!",
+   "words": [
+    [
+     3.16,
+     3.88,
+     " Another"
+    ],
+    [
+     3.88,
+     4.26,
+     " order?"
+    ],
+    [
+     4.82,
+     5.32,
+     " Today's"
+    ],
+    [
+     5.32,
+     5.52,
+     " looking"
+    ],
+    [
+     5.52,
+     5.92,
+     " good!"
+    ]
+   ]
+  },
+  {
+   "s": 11.26,
+   "e": 14.5,
+   "t": "Wait, why does this feel off?",
+   "words": [
+    [
+     11.26,
+     11.98,
+     " Wait,"
+    ],
+    [
+     13.34,
+     13.56,
+     " why"
+    ],
+    [
+     13.56,
+     13.74,
+     " does"
+    ],
+    [
+     13.74,
+     13.94,
+     " this"
+    ],
+    [
+     13.94,
+     14.14,
+     " feel"
+    ],
+    [
+     14.14,
+     14.5,
+     " off?"
+    ]
+   ]
+  },
+  {
+   "s": 18.3,
+   "e": 19.9,
+   "t": "Why does this feel off?",
+   "words": [
+    [
+     18.3,
+     19.02,
+     " Why"
+    ],
+    [
+     19.02,
+     19.22,
+     " does"
+    ],
+    [
+     19.22,
+     19.42,
+     " this"
+    ],
+    [
+     19.42,
+     19.6,
+     " feel"
+    ],
+    [
+     19.6,
+     19.9,
+     " off?"
+    ]
+   ]
+  }
+ ],
+ "/home/user/SENTINEL-/production/assets/audio/dialogue/gemini_9bc7bbe6.wav": [
+  {
+   "s": 3.02,
+   "e": 5.9,
+   "t": "Another order? Today is looking good.",
+   "words": [
+    [
+     3.02,
+     3.86,
+     " Another"
+    ],
+    [
+     3.86,
+     4.26,
+     " order?"
+    ],
+    [
+     4.74,
+     5.18,
+     " Today"
+    ],
+    [
+     5.18,
+     5.34,
+     " is"
+    ],
+    [
+     5.34,
+     5.52,
+     " looking"
+    ],
+    [
+     5.52,
+     5.9,
+     " good."
+    ]
+   ]
+  }
+ ],
+ "/home/user/SENTINEL-/production/assets/audio/dialogue/gemini_bec6a50d.wav": [
+  {
+   "s": 3.2,
+   "e": 4.98,
+   "t": "That's where Sentinel comes in.",
+   "words": [
+    [
+     3.2,
+     3.94,
+     " That's"
+    ],
+    [
+     3.94,
+     4.06,
+     " where"
+    ],
+    [
+     4.06,
+     4.42,
+     " Sentinel"
+    ],
+    [
+     4.42,
+     4.8,
+     " comes"
+    ],
+    [
+     4.8,
+     4.98,
+     " in."
+    ]
+   ]
+  },
+  {
+   "s": 5.64,
+   "e": 6.9,
+   "t": "Sentinel comes in.",
+   "words": [
+    [
+     5.64,
+     6.38,
+     " Sentinel"
+    ],
+    [
+     6.38,
+     6.7,
+     " comes"
+    ],
+    [
+     6.7,
+     6.9,
+     " in."
+    ]
+   ]
+  }
+ ]
+}
