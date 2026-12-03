@@ -1,0 +1,15 @@
+1
+00:00:00,660 --> 00:00:04,170
+ANANYA: Wait… why does this feel off?
+
+2
+00:00:07,727 --> 00:00:10,757
+ANANYA: Another order? Today’s looking good!
+
+3
+00:00:16,647 --> 00:00:19,437
+ANANYA: Wait, how am I supposed to check all of this?
+
+4
+00:00:25,767 --> 00:00:27,817
+ARJUN: That’s where Sentinel comes in.
