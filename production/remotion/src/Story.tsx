@@ -152,7 +152,7 @@ export const Arjun: React.FC = () => {
   const c = cap('arjun'); const dur = F.screen - F.arjun;
   return (
     <AbsoluteFill>
-      <Footage src="media/C_arjun_sentinel.mp4" startFrom={0} push={[[0, 1.0], [dur, 1.06]]} origin="45% 35%" />
+      <Footage src="media/C_arjun_sentinel.mp4" startFrom={58} push={[[0, 1.0], [dur, 1.06]]} origin="45% 35%" />
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, transparent 60%, rgba(8,4,20,.7) 100%)' }} />
       <Caption at={c.at} out={c.out} text={c.text} speaker={c.speaker} y={1480} />
     </AbsoluteFill>

@@ -122,13 +122,23 @@ export const Intelligence: React.FC = () => (
   </AbsoluteFill>
 );
 
-// ======================= ACT 6: INVESTIGATION & CONTROL (450 frames) =======================
+const AiChip: React.FC<{ at: number }> = ({ at }) => {
+  const f = useCurrentFrame(); const p = interpolate(f, [at, at + 10], [0, 1], clamp);
+  return (
+    <div style={{ position: 'absolute', top: 1268, width: '100%', display: 'flex', justifyContent: 'center', opacity: p, transform: `translateY(${(1 - p) * 12}px)` }}>
+      <div style={{ padding: '10px 20px', borderRadius: 999, background: 'rgba(20,10,46,.78)', border: '1.5px solid rgba(201,182,255,.35)', fontFamily: MONO, fontSize: 19, letterSpacing: 1.5, color: '#d9ccff' }}>
+        SHOWN: RULE-BASED FALLBACK RUN · JUDGE DEMO IS VIEW-ONLY
+      </div>
+    </div>
+  );
+};
+// ======================= ACT 6: INVESTIGATION & CONTROL (600 frames) =======================
 const Split: React.FC<{ a: React.ReactNode; b: React.ReactNode }> = ({ a, b }) => {
   const f = useCurrentFrame(); const p = interpolate(f, [0, 14], [0, 1], clamp);
   return (
     <AbsoluteFill>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 20, height: 920, transform: `translateX(${(1 - p) * -1080}px)` }}>{a}</div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 980, height: 920, transform: `translateX(${(1 - p) * 1080}px)` }}>{b}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 960, transform: `translateX(${(1 - p) * -1080}px)` }}>{a}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 960, height: 960, transform: `translateX(${(1 - p) * 1080}px)` }}>{b}</div>
       <div style={{ position: 'absolute', top: 957, left: 60, right: 60, height: 6, borderRadius: 3, background: `linear-gradient(90deg, transparent, ${C.lav}, transparent)`, opacity: p }} />
     </AbsoluteFill>
   );
@@ -142,20 +152,28 @@ export const Control: React.FC = () => (
         { f: 0, s: 1.15, x: 700, y: 520, ry: -8 }, { f: 90, s: 1.3, x: 900, y: 560, ry: 0 }, { f: 180, s: 1.25, x: 1000, y: 620, ry: 6 }]} />
       <Callout at={14} x={540} y={1500} align="center" width={900} tag="Investigation workbench" title="Investigate. Then decide." sub="Evidence, approvals and an audit trail. Financial actions only through an approval workflow." />
     </Shot>
+    {/* V1b — Gemini investigation agent (configured on staging; the judge demo shows the rule-based run) */}
+    <Shot from={180} dur={150} inDir={1}>
+      <LivePill text="LIVE PAGE · AI INVESTIGATION · GEMINI" />
+      <DesktopShot src="media/d13_ai_investigation.mp4" startFrom={s(0)} playbackRate={1.4} cam={[
+        { f: 0, s: 1.0, x: 1080, y: 675, ry: -6 }, { f: 34, s: 2.2, x: 1500, y: 300, ry: -2 }, { f: 80, s: 2.2, x: 1450, y: 320, ry: 0 }, { f: 112, s: 2.0, x: 900, y: 560, ry: 2 }, { f: 150, s: 1.9, x: 900, y: 600, ry: 4 }]} />
+      <AiChip at={30} />
+      <Callout at={16} x={540} y={1420} align="center" width={940} tag="Gemini investigation agent" title="Gemini gathers the facts. A person decides." sub="gemini-3.1-flash-lite · read-only tools · it can’t refund, contact anyone or change the case" />
+    </Shot>
     {/* V2 — Policy Lab: shadow policies only */}
-    <Shot from={180} dur={150}>
+    <Shot from={330} dur={150}>
       <Sequence durationInFrames={70}><DesktopShot src="media/d07_policy.mp4" startFrom={s(0.3)} playbackRate={1} cam={[{ f: 0, s: 1.9, x: 700, y: 170 }, { f: 70, s: 1.7, x: 760, y: 200, ry: -3 }]} /></Sequence>
       <Sequence from={70} durationInFrames={80}><ZoomIn a={0} b={10} from={1.3}><DesktopShot src="media/d07_policy.mp4" startFrom={s(49.5)} playbackRate={1} cam={[{ f: 0, s: 1.6, x: 1100, y: 380 }, { f: 80, s: 1.45, x: 1150, y: 560, ry: 4 }]} /></ZoomIn></Sequence>
       <Callout at={14} x={540} y={1500} align="center" width={900} tag="Policy Lab" title="Shadow policies only." sub="Approval never activates a serving threshold." />
     </Shot>
     {/* V3 — guarded actions + sandbox gateway */}
-    <Shot from={330} dur={120} outKind="none">
+    <Shot from={480} dur={120} outKind="none">
       <Split
-        a={<DesktopShot src="media/d09_refunds_disputes.mp4" frameW={980} frameH={820} startFrom={s(1.5)} playbackRate={1.3} cam={[{ f: 0, s: 1.55, x: 760, y: 420, ry: -4 }, { f: 120, s: 1.65, x: 780, y: 440, ry: 2 }]} />}
-        b={<DesktopShot src="media/d11_settings_redacted.mp4" frameW={980} frameH={820} startFrom={s(0.8)} playbackRate={1} cam={[{ f: 0, s: 1.65, x: 900, y: 500, ry: 4 }, { f: 120, s: 1.75, x: 880, y: 520, ry: -2 }]} />}
+        a={<DesktopShot src="media/d09_refunds_disputes.mp4" frameW={1000} frameH={625} cy={-40} startFrom={s(1.5)} playbackRate={1.3} cam={[{ f: 0, s: 1.55, x: 760, y: 420, ry: -4 }, { f: 120, s: 1.65, x: 780, y: 440, ry: 2 }]} />}
+        b={<DesktopShot src="media/d11_settings_redacted.mp4" frameW={1000} frameH={625} cy={-20} startFrom={s(0.8)} playbackRate={1} cam={[{ f: 0, s: 1.65, x: 900, y: 500, ry: 4 }, { f: 120, s: 1.75, x: 880, y: 520, ry: -2 }]} />}
       />
-      <Callout at={10} x={60} y={660} width={640} tag="Guarded" title="Refunds need approval. Dispute submission disabled." />
-      <Callout at={22} x={1020} y={1600} align="right" width={640} tag="PayPal" title="Sandbox only." sub="Live PayPal mode intentionally unavailable" />
+      <Callout at={10} x={60} y={790} width={700} tag="Guarded" title="Refunds need approval. Dispute submission disabled." />
+      <Callout at={22} x={1020} y={1690} align="right" width={640} tag="PayPal" title="Sandbox only." sub="Live PayPal mode intentionally unavailable" />
     </Shot>
   </AbsoluteFill>
 );

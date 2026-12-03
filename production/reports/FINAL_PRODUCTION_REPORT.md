@@ -3,8 +3,8 @@
 ## Deliverables (all in `production/exports/` unless noted)
 | File | Status |
 |---|---|
-| `SENTINEL_Final_Reel.mp4` | **30,373,097 bytes (30.4 MB / 29.0 MiB) ≤ 32 MB** · 120.000 s · 1080×1920 · 30/1 fps · 3600 frames · H.264 High · yuv420p · AAC-LC 48 kHz stereo 160 kb/s · two-pass 1850 kb/s video · faststart |
-| `SENTINEL_Final_Reel_Master.mp4` | 182,660,771 bytes · 120.000 s · 1080×1920 · 30 fps · H.264 High CRF 12 · yuv420p (TV range) · AAC 48 kHz 320 kb/s |
+| `SENTINEL_Final_Reel.mp4` | **30,438,291 bytes (30.4 MB / 29.0 MiB) ≤ 32 MB** · 123.067 s · 1080×1920 · 30/1 fps · 3692 frames · H.264 High · yuv420p · AAC-LC 48 kHz stereo 160 kb/s · two-pass 1800 kb/s video · faststart |
+| `SENTINEL_Final_Reel_Master.mp4` | 182,660,059 bytes · 123.067 s · 1080×1920 · 30 fps · H.264 High CRF 12 · yuv420p (TV range) · AAC 48 kHz 320 kb/s |
 | `SENTINEL_Reel_Thumbnail.png` | 1080×1920, frame at 13.4 s ("A good day… or a bad payment?" phone POV) |
 | `SENTINEL_Reel_Captions.srt` | 4 dialogue cues (speaker-labelled); the same captions are burned into the video |
 | Editable project | `production/remotion/` (Remotion 4.0.380; `npm i && npm run studio`; media in `public/media/` is gitignored, rebuilt from `assets/processed` + `website-recordings/raw`) |
@@ -19,7 +19,7 @@ All values above were measured with `ffprobe` / `ls` on the delivered files (not
 
 **Excluded:** `9bc7bbe6` (duplicate take of 865740b7, PSNR 43.8 dB); AI echo/repeat lines at 865740b7 18.3–19.9 s and bec6a50d 5.64–6.9 s.
 
-**Website recordings (own captures of the staging site via the read-only judge demo):** d01 landing story, d02 login → app, d04 transactions + drawer, d05 model page, d06 investigation workbench, d07 Policy Lab, d09 refunds/disputes, d11 settings (redacted), d12 payment dossier, m02 command center, m03 risk assessment, m04 model. Not used: d03 and m05 (covered by other shots). See `website-feature-map.md`.
+**Website recordings (own captures of the staging site via the read-only judge demo):** d01 landing story, d02 login → app, d04 transactions + drawer, d05 model page, d06 investigation workbench, d07 Policy Lab, d09 refunds/disputes, d11 settings (redacted), d12 payment dossier, d13 AI investigation panel, m02 command center, m03 risk assessment, m04 model. Not used: d03 and m05 (covered by other shots). See `website-feature-map.md`.
 
 **Audio:** original procedural score + SFX (`scripts/score.py`, numpy/scipy, 100 BPM, cue-locked to `timeline.json`), mixed with the original Gemini dialogue (`scripts/mix.py`). No stock music, no TTS or AI narration.
 **Fonts:** Manrope and JetBrains Mono (SIL OFL). **Logo:** captured from the live site DOM. No new logo was generated.
@@ -32,14 +32,14 @@ All values above were measured with `ffprobe` / `ls` on the delivered files (not
 | 0:05.4–0:11.6 | 161–347 | Problem | Order arrives, "Another order? Today's looking good!", $1,849 SIMULATED notification |
 | 0:11.6–0:14.6 | 347–437 | Problem | Phone POV: "A good day… or a bad payment?" with illustrative signals |
 | 0:14.6–0:22.6 | 437–677 | Problem | Receipts overload, "Wait, how am I supposed to check all of this?" plus "Flags aren't answers. You need the why." |
-| 0:22.6–0:29.6 | 677–887 | Reveal | Arjun, "That's where Sentinel comes in." |
-| 0:29.6–0:32.6 | 887–977 | Reveal | Tracked monitor insert (homography), zoom through the screen |
-| 0:32.6–0:35.5 | 977–1065 | Reveal | SENTINEL logo reveal |
-| 0:35.5–1:15 | 1065–2250 | Product | Landing story → judge-demo login → Command Center (170 cases) → transactions + 46.8% risk + SHAP → shadow-policy note → payment dossier |
-| 1:15–1:37 | 2250–2910 | Intelligence | Past-only features + 60/20/20 split → three models (val PR-AUC) + Platt calibration → live model card → held-out test metrics → 8% review cap vs 9.4% |
-| 1:37–1:52 | 2910–3360 | Investigation/Control | Workbench (evidence, approvals) → Policy Lab (shadow only) → refunds need approval / disputes disabled + sandbox-only settings |
-| 1:52–1:55.5 | 3360–3465 | Final | Ananya smiles: "Every payment has a story." |
-| 1:55.5–2:00 | 3465–3600 | End card | Logo, "Follow the money." "Decision support. Human judgment." "PayPal AI Hackathon 2026 · sandbox & synthetic demo data" |
+| 0:22.6–0:27.6 | 677–829 | Reveal | Arjun, "That's where Sentinel comes in." (source from 1.93 s, after Gemini's built-in jump cut at 1.92 s) |
+| 0:27.6–0:30.6 | 829–919 | Reveal | Tracked monitor insert (homography), zoom through the screen |
+| 0:30.6–0:33.6 | 919–1007 | Reveal | SENTINEL logo reveal |
+| 0:33.6–1:13.1 | 1007–2192 | Product | Landing story → judge-demo login → Command Center (170 cases) → transactions + 46.8% risk + SHAP → shadow-policy note → payment dossier |
+| 1:13.1–1:35.1 | 2192–2852 | Intelligence | Past-only features + 60/20/20 split → three models (val PR-AUC) + Platt calibration → live model card → held-out test metrics → 8% review cap vs 9.4% |
+| 1:35.1–1:55.1 | 2852–3452 | Investigation/Control | Workbench (evidence, approvals) → **Gemini investigation agent panel** ("AI agent: google · gemini-3.1-flash-lite"; labelled "Shown: rule-based fallback run · judge demo is view-only") → Policy Lab (shadow only) → refunds need approval / disputes disabled + sandbox-only settings |
+| 1:55.1–1:58.6 | 3452–3557 | Final | Ananya smiles: "Every payment has a story." |
+| 1:58.6–2:03.1 | 3557–3692 | End card | Logo, "Follow the money." "Decision support. Human judgment." "PayPal AI Hackathon 2026 · sandbox & synthetic demo data" |
 
 ## Skills and security audit
 Detail: `reports/SKILL_AUDIT.md` and the per-skill JSON/Markdown in `reports/skill-audit/`. Tool: NVIDIA SkillEvaluator 1.3.1, `tier1 --no-llm` (SkillSpector static scan inside the security check; LLM checks not run).
@@ -63,10 +63,17 @@ Detail: `reports/SKILL_AUDIT.md` and the per-skill JSON/Markdown in `reports/ski
   - expired session that recorded the login page instead of Settings (re-recorded);
   - full-range `yuvj420p` master (re-encoded to yuv420p).
 - `blackdetect` (d ≥ 0.25 s) and `freezedetect` (≥ 1.5 s) on the final: **no events**.
-- Loudness of the final: **−15.7 LUFS integrated, −1.1 dBTP true peak, LRA 6.9 LU** (mix target I −14 / TP −1.5; AAC encoding raised the peak by about 0.4 dB).
+- Loudness of the final: **−16.2 LUFS integrated, −0.9 dBTP true peak** (mix target I −14 / TP −1.5; AAC encoding raised the peak by about 0.6 dB).
 - Earlier issues fixed: corrupted count-up counters from the slowed screencast, which was replaced by deterministic frame capture, and monitor-track leakage, fixed with robust line fits and quadratic smoothing.
+
+## Revision 2 (review feedback)
+- **Arjun jump cut removed.** The Gemini source `bec6a50d` contains its own hard cut at 1.92 s (a turning shot, then a new angle). The reel now starts the clip at 1.93 s; the scene detector finds no cut inside the shot.
+- **Website shown in landscape.** Every desktop recording now plays as a full 16:10 browser window (1040×650 with a browser bar) inside the 9:16 frame, so the whole page is visible, with gentle push-ins (≤1.6×) instead of tall crops.
+- **Gemini feature added.** The case page's Investigation panel shows "AI agent: google · gemini-3.1-flash-lite", and the AI status API reports configured: true. The agent works through read-only tools and cannot refund, contact anyone or change the case (app code). However, none of the 50 judge-demo cases holds a Gemini-generated run, only the rule-based fallback, and the read-only judge account cannot start one. The reel therefore labels the run shown honestly and never claims Gemini wrote it. No run was triggered and no credentials were used.
+- The duration grew from 120.0 s to 123.1 s: −58 frames from the Arjun trim, +150 frames for the Gemini shot. The score, mix and SRT were regenerated against the new timeline (Arjun caption now 23.85–25.90 s).
 
 ## Known limitations
 - `m02_command_center` was captured at 432×768 and upscaled, so it is softer than the other mobile shots. d02/d04/d07 are 1440×900 captures (upscaled about 1.5×).
 - Dialogue lines are Gemini-generated voice performances, not recorded actors.
+- Landscape website cards trade text size for full-page context; fine print is not legible on a phone, but headings, scores and badges are.
 - Kinetic captions in the Intelligence act are on-screen design text, not spoken narration.

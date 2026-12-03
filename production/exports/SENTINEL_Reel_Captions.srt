@@ -11,5 +11,5 @@ ANANYA: Another order? Today’s looking good!
 ANANYA: Wait, how am I supposed to check all of this?
 
 4
-00:00:25,767 --> 00:00:27,817
+00:00:23,850 --> 00:00:25,900
 ARJUN: That’s where Sentinel comes in.

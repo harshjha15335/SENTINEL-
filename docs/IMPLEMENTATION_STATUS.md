@@ -1,5 +1,6 @@
 ## Vertical reel production — 3 December 2026
 
+Revision 2: removed the jump cut inside Gemini's own Arjun clip, showed website recordings as full landscape browser windows, and added the Gemini investigation-agent panel, honestly labelled as the rule-based fallback run (no Gemini run exists in the view-only judge demo). Final reel is now 123.1 s and 30.4 MB, verified with ffprobe.
 Produced the SENTINEL 9:16 reel in `production/` (no application code changed, deployed site untouched).
 Rendered with Remotion 4.0.380 and verified with ffprobe: `production/exports/SENTINEL_Final_Reel.mp4` is 120.0 s,
 1080×1920, 30 fps, H.264 High yuv420p, AAC 48 kHz, 30.4 MB; blackdetect/freezedetect report no events; −15.7 LUFS.

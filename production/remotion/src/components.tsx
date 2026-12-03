@@ -97,21 +97,34 @@ export const camAt = (f: number, cam: Cam) => ({
   s: kf(f, cam.map((c) => [c.f, c.s])), x: kf(f, cam.map((c) => [c.f, c.x])), y: kf(f, cam.map((c) => [c.f, c.y])),
   rx: kf(f, cam.map((c) => [c.f, c.rx ?? 0])), ry: kf(f, cam.map((c) => [c.f, c.ry ?? 0])),
 });
-export const DesktopShot: React.FC<{ src: string; startFrom: number; cam: Cam; srcW?: number; srcH?: number; frameW?: number; frameH?: number; playbackRate?: number }> = ({ src, startFrom, cam, srcW = 2160, srcH = 1350, frameW = 1000, frameH = 1640, playbackRate = 1 }) => {
+export const DesktopShot: React.FC<{ src: string; startFrom: number; cam: Cam; srcW?: number; srcH?: number; frameW?: number; frameH?: number; playbackRate?: number; cy?: number; chrome?: boolean }> = ({ src, startFrom, cam, srcW = 2160, srcH = 1350, frameW = 1040, frameH = 650, playbackRate = 1, cy = -60, chrome = true }) => {
+  // Landscape "browser window": the whole page fits at s = 1. Camera zoom is a gentle push-in
+  // (legacy keyframes authored for the old tall crop are compressed to 1–1.6) so content stays readable in context.
   const f = useCurrentFrame();
-  const { s, x, y, rx, ry } = camAt(f, cam);
-  const base = frameH / srcH; // fit height
+  const c = camAt(f, cam);
+  const s = Math.min(1.6, Math.max(1, 1 + (c.s - 1) * 0.5));
+  const { x, y, rx, ry } = c;
+  const base = Math.max(frameH / srcH, frameW / srcW);
   const scale = base * s;
   const tx = frameW / 2 - x * scale, ty = frameH / 2 - y * scale;
   const minTx = frameW - srcW * scale, minTy = frameH - srcH * scale;
+  const bar = chrome ? 42 : 0;
   return (
-    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', perspective: 2200 }}>
-      <div style={{ width: frameW, height: frameH, borderRadius: 34, overflow: 'hidden', position: 'relative', transform: `rotateX(${rx}deg) rotateY(${ry}deg)`,
+    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', perspective: 2400 }}>
+      <div style={{ width: frameW, height: frameH + bar, borderRadius: 22, overflow: 'hidden', position: 'relative', transform: `translateY(${cy}px) rotateX(${rx}deg) rotateY(${ry * 0.6}deg)`,
         boxShadow: '0 50px 120px rgba(6,2,24,.7), 0 0 0 1.5px rgba(201,182,255,.45), 0 0 80px rgba(117,71,235,.35)', background: '#f6f2ff' }}>
-        <div style={{ position: 'absolute', left: Math.min(0, Math.max(minTx, tx)), top: Math.min(0, Math.max(minTy, ty)), width: srcW * scale, height: srcH * scale }}>
-          <OffthreadVideo src={staticFile(src)} startFrom={startFrom} muted playbackRate={playbackRate} style={{ width: '100%', height: '100%' }} />
+        {chrome && (
+          <div style={{ height: bar, display: 'flex', alignItems: 'center', gap: 9, padding: '0 16px', background: '#1a1033', borderBottom: '1px solid rgba(201,182,255,.25)' }}>
+            {['#ff5f57', '#febc2e', '#28c840'].map((col) => <div key={col} style={{ width: 12, height: 12, borderRadius: 6, background: col, opacity: 0.85 }} />)}
+            <div style={{ marginLeft: 18, flex: 1, height: 24, borderRadius: 12, background: 'rgba(255,255,255,.08)', color: '#c9b6ff', fontFamily: MONO, fontSize: 14, letterSpacing: 0.5, display: 'flex', alignItems: 'center', paddingLeft: 14 }}>sentinel-v2-staging.onrender.com</div>
+          </div>
+        )}
+        <div style={{ position: 'absolute', top: bar, left: 0, width: frameW, height: frameH, overflow: 'hidden' }}>
+          <div style={{ position: 'absolute', left: Math.min(0, Math.max(minTx, tx)), top: Math.min(0, Math.max(minTy, ty)), width: srcW * scale, height: srcH * scale }}>
+            <OffthreadVideo src={staticFile(src)} startFrom={startFrom} muted playbackRate={playbackRate} style={{ width: '100%', height: '100%' }} />
+          </div>
         </div>
-        <AbsoluteFill style={{ background: 'linear-gradient(115deg, rgba(255,255,255,.18) 0%, transparent 28%, transparent 70%, rgba(255,255,255,.06) 100%)', pointerEvents: 'none' }} />
+        <AbsoluteFill style={{ background: 'linear-gradient(115deg, rgba(255,255,255,.14) 0%, transparent 28%, transparent 70%, rgba(255,255,255,.05) 100%)', pointerEvents: 'none' }} />
       </div>
     </AbsoluteFill>
   );
