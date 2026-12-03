@@ -104,7 +104,7 @@ export const Intelligence: React.FC = () => (
     <Shot from={0} dur={240} inKind="zoom" axis="y" outDir={-1}><PastOnly /></Shot>
     <Shot from={240} dur={180} axis="y" inDir={1} outDir={-1}><Models /></Shot>
     <Shot from={420} dur={130} axis="y" inDir={1}>
-      <MobileShot src="media/m04_model.mp4" startFrom={s(2.0)} playbackRate={1.3} zoom={[[0, 1.1], [130, 1.0]]} originY={25} framed={60} />
+      <MobileShot src="media/m04_model.mp4" startFrom={s(1.4)} playbackRate={1.0} zoom={[[0, 1.1], [130, 1.0]]} originY={25} framed={60} />
       <Metrics at={14} />
     </Shot>
     <Shot from={550} dur={110} outKind="none">
