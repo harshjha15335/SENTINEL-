@@ -97,10 +97,9 @@ export const camAt = (f: number, cam: Cam) => ({
   s: kf(f, cam.map((c) => [c.f, c.s])), x: kf(f, cam.map((c) => [c.f, c.x])), y: kf(f, cam.map((c) => [c.f, c.y])),
   rx: kf(f, cam.map((c) => [c.f, c.rx ?? 0])), ry: kf(f, cam.map((c) => [c.f, c.ry ?? 0])),
 });
-export const DesktopShot: React.FC<{ src: string; startFrom: number; cam: Cam; srcW?: number; srcH?: number; frameW?: number; playbackRate?: number }> = ({ src, startFrom, cam, srcW = 2160, srcH = 1350, frameW = 1000, playbackRate = 1 }) => {
+export const DesktopShot: React.FC<{ src: string; startFrom: number; cam: Cam; srcW?: number; srcH?: number; frameW?: number; frameH?: number; playbackRate?: number }> = ({ src, startFrom, cam, srcW = 2160, srcH = 1350, frameW = 1000, frameH = 1640, playbackRate = 1 }) => {
   const f = useCurrentFrame();
   const { s, x, y, rx, ry } = camAt(f, cam);
-  const frameH = 1640; // viewport window inside the vertical canvas
   const base = frameH / srcH; // fit height
   const scale = base * s;
   const tx = frameW / 2 - x * scale, ty = frameH / 2 - y * scale;
@@ -156,8 +155,8 @@ export const Callout: React.FC<{ at: number; out?: number; x: number; y: number;
     <div style={{ position: 'absolute', left, top: y, width, opacity: p, transform: `translateY(${(1 - pin) * 40}px) scale(${0.92 + 0.08 * pin})`, transformOrigin: align === 'right' ? '100% 0' : '0 0' }}>
       <Glass dark={dark} style={{ padding: '30px 36px', borderRadius: 30 }}>
         {tag && <div style={{ fontFamily: MONO, fontSize: 24, letterSpacing: 3, color: accent, marginBottom: 12, textTransform: 'uppercase' }}>{tag}</div>}
-        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 50, lineHeight: 1.08, letterSpacing: -1.5, color: dark ? '#fff' : C.ink }}>{title}</div>
-        {sub && <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 30, lineHeight: 1.3, marginTop: 12, color: dark ? 'rgba(239,232,255,.82)' : '#4a3f63' }}>{sub}</div>}
+        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 60, lineHeight: 1.06, letterSpacing: -1.8, color: dark ? '#fff' : C.ink }}>{title}</div>
+        {sub && <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 34, lineHeight: 1.3, marginTop: 12, color: dark ? 'rgba(239,232,255,.82)' : '#4a3f63' }}>{sub}</div>}
       </Glass>
     </div>
   );
@@ -235,7 +234,7 @@ export const WhipIn: React.FC<{ a: number; b: number; dir?: 1 | -1; axis?: 'x' |
 /** Zoom-blur in from a scaled state (whip zoom). */
 export const ZoomIn: React.FC<{ a: number; b: number; from?: number; children: React.ReactNode; origin?: string }> = ({ a, b, from = 1.6, children, origin = '50% 50%' }) => {
   const f = useCurrentFrame(); const p = interpolate(f, [a, b], [0, 1], { ...clamp, easing: easeOut });
-  return <AbsoluteFill style={{ transform: `scale(${from + (1 - from) * p})`, transformOrigin: origin, filter: `blur(${(1 - p) * 20}px)`, opacity: interpolate(p, [0, 0.25], [0, 1], clamp) }}>{children}</AbsoluteFill>;
+  return <AbsoluteFill style={{ transform: `scale(${from + (1 - from) * p})`, transformOrigin: origin, filter: `blur(${(1 - p) * 20}px)`, opacity: interpolate(p, [0, 0.25], [0.3, 1], clamp) }}>{children}</AbsoluteFill>;
 };
 /** Circular liquid mask reveal centered at (cx, cy). */
 export const IrisReveal: React.FC<{ a: number; b: number; cx?: number; cy?: number; children: React.ReactNode }> = ({ a, b, cx = 540, cy = 960, children }) => {

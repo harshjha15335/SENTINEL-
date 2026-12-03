@@ -1,3 +1,11 @@
+## Vertical reel production — 3 December 2026
+
+Produced the SENTINEL 9:16 reel in `production/` (no application code changed, deployed site untouched).
+Rendered with Remotion 4.0.380 and verified with ffprobe: `production/exports/SENTINEL_Final_Reel.mp4` is 120.0 s,
+1080×1920, 30 fps, H.264 High yuv420p, AAC 48 kHz, 30.4 MB; blackdetect/freezedetect report no events; −15.7 LUFS.
+Website footage is our own capture through the read-only judge demo; the settings capture has the Client ID and email blurred.
+The master (183 MB) is not committed because it exceeds GitHub's file limit. See `production/reports/FINAL_PRODUCTION_REPORT.md`.
+
 ## Remote staging container acceptance correction — 12 November 2026
 
 The first fresh GitHub image build succeeded, including the legacy startup smoke.

@@ -45,11 +45,12 @@ export const Product: React.FC = () => {
       {/* P1 — the landing story: the same $1,849 payment, told by the product itself */}
       <Shot from={P[0]} dur={P[1] - P[0]} inKind="zoom">
         <DesktopShot src="media/d01_landing_story.mp4" startFrom={0} playbackRate={1.4} cam={[
-          { f: 0, s: 1.05, x: 560, y: 640, ry: -10, rx: 4 }, { f: 42, s: 1.1, x: 600, y: 620, ry: -6 },
-          { f: 70, s: 1.0, x: 1520, y: 640, ry: 6 }, { f: 120, s: 1.05, x: 1560, y: 660, ry: 4 },
-          { f: 150, s: 1.08, x: 560, y: 660, ry: -4 }, { f: 210, s: 1.25, x: 1400, y: 640, ry: 2 }]} />
+          { f: 0, s: 1.0, x: 470, y: 620, ry: -10, rx: 4 }, { f: 50, s: 1.03, x: 470, y: 620, ry: -6 },
+          { f: 64, s: 1.0, x: 1500, y: 600, ry: 6 }, { f: 96, s: 1.06, x: 1520, y: 620, ry: 4 },
+          { f: 110, s: 1.0, x: 470, y: 640, ry: -4 }, { f: 150, s: 1.04, x: 480, y: 640, ry: -2 },
+          { f: 164, s: 1.1, x: 1440, y: 630, ry: 3 }, { f: 210, s: 1.3, x: 1440, y: 640, ry: 0 }]} />
         <LivePill />
-        <Callout at={150} x={540} y={1560} align="center" width={860} tag="Same story · in the product" title="One transaction doesn’t add up." />
+        <Callout at={168} x={540} y={1540} align="center" width={900} tag="The same $1,849 · in the product" title="The signal Ananya couldn’t see." />
       </Shot>
       {/* P2 — sign-in: one-click judge demo, read-only */}
       <Shot from={P[1]} dur={P[2] - P[1]}>
@@ -62,9 +63,9 @@ export const Product: React.FC = () => {
       {/* P3 — Command Center (mobile, full-bleed) */}
       <Shot from={P[2]} dur={P[3] - P[2]} axis="y" inDir={1} outDir={-1}>
         <MobileShot src="media/m02_command_center.mp4" startFrom={s(2.2)} playbackRate={1.6} zoom={[[0, 1.0], [100, 1.08], [190, 1.0]]} originY={30} />
-        <Focus at={30} out={95} x={14} y={515} w={1050} h={60} r={18} />
-        <Callout at={36} out={100} x={540} y={1150} align="center" width={900} tag="Review queue · synthetic demo" title="170 high-priority cases" sub="Highest priority and earliest due first" />
-        <Callout at={120} x={540} y={1380} align="center" width={900} title="Every case starts with the evidence." />
+        <Focus at={30} out={95} x={30} y={1525} w={1020} h={90} r={18} />
+        <Callout at={36} out={100} x={540} y={300} align="center" width={900} tag="Review queue · synthetic demo" title="170 high-priority cases" sub="Highest priority and earliest due first" />
+        <Callout at={120} x={540} y={1600} align="center" width={900} title="Every case starts with the evidence." />
       </Shot>
       {/* P4 — Transactions table → payment dossier risk assessment */}
       <Shot from={P[3]} dur={P[4] - P[3]}>
@@ -74,8 +75,8 @@ export const Product: React.FC = () => {
         </Sequence>
         <Sequence from={84} durationInFrames={126}>
           <ZoomIn a={0} b={10} from={1.4}>
-            <DesktopShot src="media/d04_transactions.mp4" startFrom={s(36.8)} playbackRate={1.1} cam={[
-              { f: 0, s: 2.2, x: 600, y: 360 }, { f: 46, s: 2.2, x: 620, y: 360 }, { f: 80, s: 1.55, x: 1400, y: 520, ry: 3 }, { f: 126, s: 1.45, x: 1450, y: 560 }]} />
+            <DesktopShot src="media/d04_transactions.mp4" startFrom={s(38.3)} playbackRate={1.1} cam={[
+              { f: 0, s: 2.2, x: 600, y: 390 }, { f: 46, s: 2.15, x: 620, y: 390 }, { f: 80, s: 1.55, x: 1400, y: 520, ry: 3 }, { f: 126, s: 1.45, x: 1450, y: 560 }]} />
           </ZoomIn>
           <Callout at={10} out={60} x={540} y={1430} align="center" width={860} tag="Calibrated model score" title="46.8% · high risk" sub="Bands: medium from 5.6%, high from 10.4%" />
           <Callout at={74} x={540} y={1420} align="center" width={900} tag="Exact SHAP values" title="Why the score went up." sub="They explain the model, not the payer’s intent." />
@@ -84,12 +85,12 @@ export const Product: React.FC = () => {
       {/* P5 — risk assessment on mobile: the explanation bars, legible */}
       <Shot from={P[4]} dur={P[5] - P[4]} axis="y" inDir={1}>
         <MobileShot src="media/m03_risk_assessment.mp4" startFrom={s(1.4)} playbackRate={1.0} zoom={[[0, 1.06], [200, 1.0]]} originY={40} />
-        <Callout at={20} x={540} y={1440} align="center" width={900} tag="Shadow policy" title="Records the decision. Never blocks the payment." />
+         <Callout at={20} x={540} y={1620} align="center" width={900} tag="Shadow policy" title="Records the decision. Never blocks the payment." />
       </Shot>
       {/* P6 — the dossier: timeline + context */}
       <Shot from={P[5]} dur={P[6] - P[5]} outKind="none">
         <DesktopShot src="media/d12_dossier.mp4" startFrom={s(1.0)} playbackRate={1.4} cam={[
-          { f: 0, s: 1.15, x: 900, y: 600, ry: -8 }, { f: 90, s: 1.45, x: 1200, y: 700, ry: 0 }, { f: 195, s: 1.25, x: 1100, y: 820, ry: 6 }]} />
+          { f: 0, s: 1.2, x: 430, y: 560, ry: -8 }, { f: 90, s: 1.3, x: 450, y: 720, ry: 0 }, { f: 195, s: 1.15, x: 560, y: 900, ry: 6 }]} />
         <Callout at={20} x={540} y={1520} align="center" width={880} tag="Payment dossier · simulated" title="Follow the facts. Find the context." />
       </Shot>
       <LightSweep at={P[5]} dur={14} />
@@ -101,14 +102,21 @@ export const Product: React.FC = () => {
 export const Intelligence: React.FC = () => (
   <AbsoluteFill>
     <Bg />
-    <Shot from={0} dur={240} inKind="zoom" axis="y" outDir={-1}><PastOnly /></Shot>
-    <Shot from={240} dur={180} axis="y" inDir={1} outDir={-1}><Models /></Shot>
-    <Shot from={420} dur={130} axis="y" inDir={1}>
-      <MobileShot src="media/m04_model.mp4" startFrom={s(1.4)} playbackRate={1.0} zoom={[[0, 1.1], [130, 1.0]]} originY={25} framed={60} />
+    <Shot from={0} dur={210} inKind="zoom" axis="y" outDir={-1}><PastOnly /></Shot>
+    <Shot from={210} dur={150} axis="y" inDir={1} outKind="none"><Models /></Shot>
+    <Sequence from={360} durationInFrames={80}>
+      <ZoomIn a={0} b={10} from={1.5}>
+        <DesktopShot src="media/d05_model.mp4" startFrom={s(9.4)} playbackRate={0.5} cam={[{ f: 0, s: 1.12, x: 1695, y: 560, ry: -4 }, { f: 80, s: 1.22, x: 1695, y: 580, ry: 2 }]} />
+        <LivePill text="LIVE PAGE · RISK INTELLIGENCE" />
+        <Callout at={12} x={540} y={1500} align="center" width={900} tag="Model selection · validation split" title="Chosen by the data, not by hand." sub="Platt calibration · chronological 60/20/20" />
+      </ZoomIn>
+    </Sequence>
+    <Shot from={440} dur={120} axis="y" inDir={1}>
+      <MobileShot src="media/m04_model.mp4" startFrom={s(1.4)} playbackRate={1.0} zoom={[[0, 1.1], [120, 1.0]]} originY={25} framed={60} />
       <Metrics at={14} />
     </Shot>
-    <Shot from={550} dur={110} outKind="none">
-      <DesktopShot src="media/d05_model.mp4" startFrom={s(3.0)} playbackRate={1.2} cam={[{ f: 0, s: 1.6, x: 900, y: 420, ry: -6 }, { f: 110, s: 1.8, x: 900, y: 440, ry: 0 }]} />
+    <Shot from={560} dur={100} outKind="none">
+      <DesktopShot src="media/d05_model.mp4" startFrom={s(0.5)} playbackRate={1.0} cam={[{ f: 0, s: 1.6, x: 830, y: 590, ry: -6 }, { f: 100, s: 1.7, x: 830, y: 590, ry: 0 }]} />
       <CapGauge at={6} />
     </Shot>
   </AbsoluteFill>
@@ -119,8 +127,8 @@ const Split: React.FC<{ a: React.ReactNode; b: React.ReactNode }> = ({ a, b }) =
   const f = useCurrentFrame(); const p = interpolate(f, [0, 14], [0, 1], clamp);
   return (
     <AbsoluteFill>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 960, overflow: 'hidden', transform: `translateX(${(1 - p) * -1080}px)` }}><div style={{ position: 'absolute', inset: 0, transform: 'scale(.6)', transformOrigin: '50% 30%' }}>{a}</div></div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 960, height: 960, overflow: 'hidden', transform: `translateX(${(1 - p) * 1080}px)` }}><div style={{ position: 'absolute', inset: 0, transform: 'scale(.6)', transformOrigin: '50% 30%' }}>{b}</div></div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 20, height: 920, transform: `translateX(${(1 - p) * -1080}px)` }}>{a}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 980, height: 920, transform: `translateX(${(1 - p) * 1080}px)` }}>{b}</div>
       <div style={{ position: 'absolute', top: 957, left: 60, right: 60, height: 6, borderRadius: 3, background: `linear-gradient(90deg, transparent, ${C.lav}, transparent)`, opacity: p }} />
     </AbsoluteFill>
   );
@@ -131,9 +139,8 @@ export const Control: React.FC = () => (
     {/* V1 — investigation workbench: evidence, approvals, activity */}
     <Shot from={0} dur={180} inKind="zoom">
       <DesktopShot src="media/d06_investigation.mp4" startFrom={s(2.0)} playbackRate={1.6} cam={[
-        { f: 0, s: 1.2, x: 1100, y: 500, ry: -8 }, { f: 90, s: 1.5, x: 1000, y: 420, ry: 0 }, { f: 180, s: 1.35, x: 1200, y: 600, ry: 6 }]} />
-      <Kinetic at={4} out={170} words="Investigate.|Then decide." hl={['decide.']} y={80} size={88} />
-      <Callout at={40} x={540} y={1520} align="center" width={900} tag="Investigation workbench" title="Evidence. Approvals. Audit trail." sub="Financial actions only through an approval workflow" />
+        { f: 0, s: 1.15, x: 700, y: 520, ry: -8 }, { f: 90, s: 1.3, x: 900, y: 560, ry: 0 }, { f: 180, s: 1.25, x: 1000, y: 620, ry: 6 }]} />
+      <Callout at={14} x={540} y={1500} align="center" width={900} tag="Investigation workbench" title="Investigate. Then decide." sub="Evidence, approvals and an audit trail. Financial actions only through an approval workflow." />
     </Shot>
     {/* V2 — Policy Lab: shadow policies only */}
     <Shot from={180} dur={150}>
@@ -144,11 +151,11 @@ export const Control: React.FC = () => (
     {/* V3 — guarded actions + sandbox gateway */}
     <Shot from={330} dur={120} outKind="none">
       <Split
-        a={<DesktopShot src="media/d09_refunds_disputes.mp4" startFrom={s(1.5)} playbackRate={1.3} cam={[{ f: 0, s: 1.0, x: 1080, y: 520 }, { f: 120, s: 1.1, x: 1080, y: 560 }]} />}
-        b={<DesktopShot src="media/d11_settings_gateway.mp4" startFrom={s(1.0)} playbackRate={1} cam={[{ f: 0, s: 1.7, x: 900, y: 430 }, { f: 120, s: 1.8, x: 900, y: 440 }]} />}
+        a={<DesktopShot src="media/d09_refunds_disputes.mp4" frameW={980} frameH={820} startFrom={s(1.5)} playbackRate={1.3} cam={[{ f: 0, s: 1.55, x: 760, y: 420, ry: -4 }, { f: 120, s: 1.65, x: 780, y: 440, ry: 2 }]} />}
+        b={<DesktopShot src="media/d11_settings_redacted.mp4" frameW={980} frameH={820} startFrom={s(0.8)} playbackRate={1} cam={[{ f: 0, s: 1.65, x: 900, y: 500, ry: 4 }, { f: 120, s: 1.75, x: 880, y: 520, ry: -2 }]} />}
       />
-      <Callout at={10} x={60} y={700} width={620} tag="Guarded" title="Refunds need approval. Dispute submission disabled." />
-      <Callout at={22} x={1020} y={1650} align="right" width={620} tag="PayPal" title="Sandbox only." sub="Live PayPal mode intentionally unavailable" />
+      <Callout at={10} x={60} y={660} width={640} tag="Guarded" title="Refunds need approval. Dispute submission disabled." />
+      <Callout at={22} x={1020} y={1600} align="right" width={640} tag="PayPal" title="Sandbox only." sub="Live PayPal mode intentionally unavailable" />
     </Shot>
   </AbsoluteFill>
 );

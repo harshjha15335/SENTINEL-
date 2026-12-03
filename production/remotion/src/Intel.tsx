@@ -55,9 +55,9 @@ export const PastOnly: React.FC = () => {
 // I2: three candidates -> XGBoost -> Platt calibration
 export const Models: React.FC = () => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
-  const cards = [{ n: 'Rules baseline', d: 'four simple red flags' }, { n: 'Logistic regression', d: 'balanced, standardized' }, { n: 'XGBoost', d: 'small grid search' }];
-  const pick = interpolate(f, [70, 90], [0, 1], { ...clamp, easing: easeOut });
-  const cal = interpolate(f, [105, 160], [0, 1], { ...clamp, easing: easeInOut });
+  const cards = [{ n: 'Rules baseline', d: '2+ of 4 simple red flags', v: '0.085' }, { n: 'Logistic regression', d: 'balanced, standardized', v: '0.305' }, { n: 'XGBoost', d: 'small grid search', v: '0.378' }];
+  const pick = interpolate(f, [48, 62], [0, 1], { ...clamp, easing: easeOut });
+  const cal = interpolate(f, [78, 138], [0, 1], { ...clamp, easing: easeInOut });
   const W = 860, H = 420;
   const curve = (k: number) => { let d = ''; for (let i = 0; i <= 40; i++) { const x = i / 40; const raw = 1 / (1 + Math.exp(-11 * (x - 0.5))); const y = raw * (1 - k) + x * k; d += `${i ? 'L' : 'M'}${x * W},${H - y * H}`; } return d; };
   return (
@@ -75,13 +75,16 @@ export const Models: React.FC = () => {
                   <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 50, color: '#fff', letterSpacing: -1.5 }}>{c.n}</div>
                   <div style={{ fontFamily: MONO, fontSize: 22, color: 'rgba(239,232,255,.7)', letterSpacing: 1 }}>{c.d}</div>
                 </div>
-                {win && <div style={{ opacity: pick, fontFamily: MONO, fontSize: 21, letterSpacing: 2, color: C.ink, background: C.lav, borderRadius: 999, padding: '10px 18px' }}>BEST VALIDATION PR-AUC</div>}
+                <div style={{ textAlign: 'right' }}>
+                  <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 52, color: win ? C.lav : 'rgba(239,232,255,.8)', fontVariantNumeric: 'tabular-nums' }}>{c.v}</div>
+                  <div style={{ fontFamily: MONO, fontSize: 17, letterSpacing: 2, color: win ? C.ink : 'rgba(239,232,255,.55)', background: win ? `rgba(201,182,255,${pick})` : undefined, borderRadius: 999, padding: win ? '6px 12px' : 0 }}>{win ? 'CHOSEN · ' : ''}VAL PR-AUC</div>
+                </div>
               </Glass>
             </div>
           );
         })}
       </div>
-      <div style={{ position: 'absolute', top: 1030, left: 70, right: 70, opacity: interpolate(f, [95, 110], [0, 1], clamp) }}>
+      <div style={{ position: 'absolute', top: 1030, left: 70, right: 70, opacity: interpolate(f, [68, 80], [0, 1], clamp) }}>
         <Tag>Platt calibration · fit on validation</Tag>
         <Glass dark style={{ marginTop: 20, padding: 30, position: 'relative' }}>
           <svg width={W} height={H} style={{ overflow: 'visible' }}>
