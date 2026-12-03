@@ -83,7 +83,7 @@ export const Product: React.FC = () => {
       </Shot>
       {/* P5 — risk assessment on mobile: the explanation bars, legible */}
       <Shot from={P[4]} dur={P[5] - P[4]} axis="y" inDir={1}>
-        <MobileShot src="media/m03_risk_assessment.mp4" startFrom={s(2.0)} playbackRate={1.5} zoom={[[0, 1.06], [200, 1.0]]} originY={40} />
+        <MobileShot src="media/m03_risk_assessment.mp4" startFrom={s(1.4)} playbackRate={1.0} zoom={[[0, 1.06], [200, 1.0]]} originY={40} />
         <Callout at={20} x={540} y={1440} align="center" width={900} tag="Shadow policy" title="Records the decision. Never blocks the payment." />
       </Shot>
       {/* P6 — the dossier: timeline + context */}
