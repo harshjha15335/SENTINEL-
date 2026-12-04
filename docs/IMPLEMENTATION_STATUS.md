@@ -1,5 +1,7 @@
 ## Vertical reel production — 3 December 2026
 
+Revision 5 (4 December 2026): the narrator voice is now Kokoro-82M (Apache-2.0), run offline, with "Ananya" and "Arjun" given as phonemes. 13 new narration lines run through the website demo, and captions were moved clear of the callouts. Re-rendered and verified with ffprobe: 123.07 s, 30.4 MB, −14.6 LUFS; a Whisper transcript of the final audio matches the script.
+
 Revision 2: removed the jump cut inside Gemini's own Arjun clip, showed website recordings as full landscape browser windows, and added the Gemini investigation-agent panel, honestly labelled as the rule-based fallback run (no Gemini run exists in the view-only judge demo). Final reel is now 123.1 s and 30.4 MB, verified with ffprobe.
 Produced the SENTINEL 9:16 reel in `production/` (no application code changed, deployed site untouched).
 Rendered with Remotion 4.0.380 and verified with ffprobe: `production/exports/SENTINEL_Final_Reel.mp4` is 120.0 s,

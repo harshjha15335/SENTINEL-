@@ -102,7 +102,7 @@ Detail: `reports/SKILL_AUDIT.md` and the per-skill JSON/Markdown in `reports/ski
   - On-screen NARRATOR captions move above the browser card in desktop scenes, so they never cover the callouts.
   - Three callouts were moved up to make room: Command Center, Shadow policy and PayPal sandbox.
   - The SRT is generated from `timeline.json` by `scripts/make_srt.py` (22 cues).
-- Final file after revision 5: RESULT_PENDING
+- Final file after revision 5 (verified with ffprobe): 123.067 s, 3692 frames, 1080×1920, 30 fps, yuv420p, AAC 48 kHz, 30.4 MB (30,392,169 bytes); −14.6 LUFS integrated, −1.4 dBTP true peak; blackdetect clean. A faster-whisper transcript of the final file’s audio (0–32 s and 88–119 s) matches the script, names included. The master is 168 MB and stays local (over the GitHub file limit).
 
 ## Known limitations
 - `m02_command_center` was captured at 432×768 and upscaled, so it is softer than the other mobile shots. d02/d04/d07 are 1440×900 captures (upscaled about 1.5×).
