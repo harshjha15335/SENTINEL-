@@ -3,8 +3,8 @@
 ## Deliverables (all in `production/exports/` unless noted)
 | File | Status |
 |---|---|
-| `SENTINEL_Final_Reel.mp4` | **30,369,648 bytes (30.4 MB / 29.0 MiB) ≤ 32 MB** · 123.067 s · 1080×1920 · 30/1 fps · 3692 frames · H.264 High · yuv420p · AAC-LC 48 kHz stereo 160 kb/s · two-pass 1800 kb/s video · faststart |
-| `SENTINEL_Final_Reel_Master.mp4` | 166,165,734 bytes · 123.067 s · 1080×1920 · 30 fps · H.264 High CRF 12 · yuv420p (TV range) · AAC 48 kHz 320 kb/s |
+| `SENTINEL_Final_Reel.mp4` | **30,376,443 bytes (30.4 MB / 29.0 MiB) ≤ 32 MB** · 123.067 s · 1080×1920 · 30/1 fps · 3692 frames · H.264 High · yuv420p · AAC-LC 48 kHz stereo 160 kb/s · two-pass 1800 kb/s video · faststart |
+| `SENTINEL_Final_Reel_Master.mp4` | 167,003,313 bytes · 123.067 s · 1080×1920 · 30 fps · H.264 High CRF 12 · yuv420p (TV range) · AAC 48 kHz 320 kb/s |
 | `SENTINEL_Reel_Thumbnail.png` | 1080×1920, frame at 13.4 s ("A good day… or a bad payment?" phone POV) |
 | `SENTINEL_Reel_Captions.srt` | 4 dialogue cues (speaker-labelled); the same captions are burned into the video |
 | Editable project | `production/remotion/` (Remotion 4.0.380; `npm i && npm run studio`; media in `public/media/` is gitignored, rebuilt from `assets/processed` + `website-recordings/raw`) |
@@ -84,6 +84,7 @@ Detail: `reports/SKILL_AUDIT.md` and the per-skill JSON/Markdown in `reports/ski
 - **Voice and licence:** offline Piper TTS (MIT) with the `en_US-ljspeech-high` voice, trained on the **public-domain** LJ Speech dataset. The Lessac voice was tried first and rejected: its data licence is research-only and excludes commercial use. The Ryan voice was rejected for being CC BY-NC-SA. Pronunciation was verified by transcribing every take with faster-whisper. "Arjun" is respelled "Arjune" for the voice. The last line says "she" because the voice mispronounces "Ananya" mid-sentence. A take that said "can check" instead of "can't" was caught and replaced with "cannot".
 - **Mix:** narration ducks the music the same way dialogue does. Measured levels are about −15 to −19.5 dB mean during narration against −15 to −19 dB during dialogue.
 - **Name and role tags:** "Ananya · Runs a small online store" appears as she is introduced; "Arjun · Fraud analyst" appears when he appears.
+- Final file after revision 4: 123.067 s, 3692 frames, 1080×1920, 30 fps, yuv420p, AAC 48 kHz, 30.4 MB; −17.0 LUFS integrated, −1.1 dBTP true peak; blackdetect clean.
 - **Payments overlay slowed:** during "Wait, how am I supposed to check all of this?" the 16 cards that crossed the frame in about 1 s are now 12 cards. They drift slowly (about 4 s each) in two side columns that keep Ananya's face clear, then fade before the "Flags aren't answers" line.
 
 ## Known limitations
