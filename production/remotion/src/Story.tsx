@@ -1,7 +1,7 @@
 // Story acts built on the Gemini character footage (Ananya, Arjun) + reveal + finale.
 import React from 'react';
 import { AbsoluteFill, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
-import { Bg, C, Caption, clamp, easeInOut, easeOut, FONT, Footage, Glass, Kinetic, LightSweep, LogoTile, MONO, quadMatrix, Wordmark, Flash, kf } from './components';
+import { Bg, C, Caption, NameTag, clamp, easeInOut, easeOut, FONT, Footage, Glass, Kinetic, LightSweep, LogoTile, MONO, quadMatrix, Wordmark, Flash, kf } from './components';
 import quad from './monitor_quad.json';
 import TL from './timeline.json';
 
@@ -68,6 +68,7 @@ export const Order: React.FC = () => {
       <AbsoluteFill style={{ transform: `scale(${zoomOut})`, transformOrigin: '66% 57%', filter: `blur(${blur}px)` }}>
         <Footage src="media/A_ananya_order.mp4" startFrom={sec(0.8)} push={[[0, 1.0], [dur, 1.1]]} origin="55% 45%" />
       </AbsoluteFill>
+      <NameTag at={4} out={70} name="Ananya" role="Runs a small online store" y={1180} />
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(8,4,20,.35) 0%, transparent 25%, transparent 72%, rgba(8,4,20,.6) 100%)' }} />
       <div style={{ position: 'absolute', top: 150, left: 90, right: 90, opacity: card * cardOut, transform: `translateY(${(1 - card) * -160}px) scale(${0.9 + 0.1 * card})` }}>
         <Glass style={{ padding: '28px 34px', display: 'flex', alignItems: 'center', gap: 26, borderRadius: 34 }}>
@@ -126,10 +127,12 @@ const FlyRows: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
-      {Array.from({ length: 16 }).map((_, i) => {
-        const delay = (i % 8) * 1.2; const p = interpolate(f, [delay, delay + 16], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
-        const y = 1900 - p * 2600 + i * 40; const x = 60 + ((i * 137) % 600);
-        return <div key={i} style={{ position: 'absolute', left: x, top: y, width: 420, padding: '16px 22px', borderRadius: 18, background: 'rgba(255,255,255,.85)', boxShadow: '0 20px 50px rgba(20,8,60,.4)', fontFamily: MONO, fontSize: 22, color: C.ink, opacity: 1 - p * 0.3, transform: `rotate(${(i % 5 - 2) * 3}deg)` }}>PAYMENT · ${[89.5, 57, 249, 1200, 19, 38, 1849, 410][i % 8].toFixed(2)} · {['low', 'low', 'medium', 'high', 'low', 'low', 'high', 'medium'][i % 8]}</div>;
+      {Array.from({ length: 12 }).map((_, i) => {
+        // slow, readable drift in two side columns (keeps Ananya's face clear); ~4 s per card
+        const delay = i * 9; const p = interpolate(f, [delay, delay + 130], [0, 1], clamp);
+        const y = 2000 - p * 2500; const x = i % 2 ? 1080 - 24 - 330 : 24;
+        const fadeAll = interpolate(f, [130, 155], [1, 0], clamp);
+        return <div key={i} style={{ position: 'absolute', left: x, top: y, width: 330, padding: '14px 20px', borderRadius: 16, background: 'rgba(255,255,255,.9)', boxShadow: '0 20px 50px rgba(20,8,60,.4)', fontFamily: MONO, fontSize: 22, color: C.ink, opacity: fadeAll * (1 - p * 0.3), transform: `rotate(${(i % 2 ? 1 : -1) * (2 + (i % 3))}deg)` }}>${[89.5, 57, 249, 1200, 19, 38, 1849, 410][i % 8].toFixed(2)} · <span style={{ color: ['low', 'low', 'medium', 'high', 'low', 'low', 'high', 'medium'][i % 8] === 'high' ? C.red : C.ink }}>{['low', 'low', 'medium', 'high', 'low', 'low', 'high', 'medium'][i % 8]}</span></div>;
       })}
     </AbsoluteFill>
   );
@@ -140,7 +143,7 @@ export const Receipts: React.FC = () => {
     <AbsoluteFill>
       <Footage src="media/B_ananya_receipts.mp4" startFrom={sec(0.3)} push={[[0, 1.12], [dur, 1.0]]} origin="50% 40%" />
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, transparent 55%, rgba(8,4,20,.75) 100%)' }} />
-      <Sequence durationInFrames={30}><FlyRows /></Sequence>
+      <Sequence durationInFrames={160}><FlyRows /></Sequence>
       <Caption at={c.at} out={c.out} text={c.text} speaker={c.speaker} y={1480} />
       <Kinetic at={c.out + 6} out={dur - 8} words="Flags aren't answers.|You need the why." hl={['why.']} y={1380} size={86} stagger={3} />
     </AbsoluteFill>
@@ -153,6 +156,7 @@ export const Arjun: React.FC = () => {
   return (
     <AbsoluteFill>
       <Footage src="media/C_arjun_sentinel.mp4" startFrom={58} push={[[0, 1.0], [dur, 1.06]]} origin="45% 35%" />
+      <NameTag at={4} out={dur - 6} name="Arjun" role="Fraud analyst" y={1180} />
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, transparent 60%, rgba(8,4,20,.7) 100%)' }} />
       <Caption at={c.at} out={c.out} text={c.text} speaker={c.speaker} y={1480} />
     </AbsoluteFill>

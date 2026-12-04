@@ -3,13 +3,33 @@
 ANANYA: Wait… why does this feel off?
 
 2
+00:00:04,400 --> 00:00:07,700
+NARRATOR: This is Ananya. She runs a small online store.
+
+3
 00:00:07,727 --> 00:00:10,757
 ANANYA: Another order? Today’s looking good!
 
-3
+4
+00:00:11,000 --> 00:00:15,890
+NARRATOR: A big order just came in. But something about this payment looks unusual.
+
+5
 00:00:16,647 --> 00:00:19,437
 ANANYA: Wait, how am I supposed to check all of this?
 
-4
+6
+00:00:19,600 --> 00:00:22,505
+NARRATOR: And she cannot check every payment by hand.
+
+7
 00:00:23,850 --> 00:00:25,900
 ARJUN: That’s where Sentinel comes in.
+
+8
+00:00:26,000 --> 00:00:31,726
+NARRATOR: Arjun is a fraud analyst. He uses SENTINEL to find out why a payment looks risky.
+
+9
+00:01:55,317 --> 00:01:58,396
+NARRATOR: Now she knows which payments to check, and why.

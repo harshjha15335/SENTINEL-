@@ -226,6 +226,31 @@ export const Caption: React.FC<{ at: number; out: number; text: string; speaker?
   );
 };
 
+/** Narrator subtitle: smaller and quieter than dialogue captions, so viewers can tell them apart. */
+export const NarrationSub: React.FC<{ at: number; out: number; text: string; y?: number }> = ({ at, out, text, y = 1650 }) => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [at, at + 6, out - 6, out], [0, 1, 1, 0], clamp);
+  return (
+    <div style={{ position: 'absolute', left: 90, right: 90, top: y, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: p, transform: `translateY(${(1 - p) * 12}px)` }}>
+      <div style={{ fontFamily: MONO, fontSize: 20, letterSpacing: 4, color: C.lav, marginBottom: 10, opacity: 0.85 }}>NARRATOR</div>
+      <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 42, lineHeight: 1.25, color: '#f1ebff', textAlign: 'center', padding: '12px 26px', borderRadius: 18, background: 'rgba(14,7,34,.62)', backdropFilter: 'blur(10px)', border: '1px solid rgba(201,182,255,.25)' }}>{text}</div>
+    </div>
+  );
+};
+/** Lower-third that introduces a character by name and role. */
+export const NameTag: React.FC<{ at: number; out: number; name: string; role: string; x?: number; y?: number }> = ({ at, out, name, role, x = 70, y = 1280 }) => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [at, at + 10, out - 8, out], [0, 1, 1, 0], { ...clamp, easing: easeOut });
+  const bar = interpolate(f, [at, at + 14], [0, 1], { ...clamp, easing: easeOut });
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, opacity: p, transform: `translateX(${(1 - p) * -40}px)`, padding: '20px 30px 22px', borderRadius: 24, background: 'rgba(14,7,34,.62)', backdropFilter: 'blur(12px)', border: '1px solid rgba(201,182,255,.25)' }}>
+      <div style={{ width: 90 * bar, height: 6, borderRadius: 3, background: C.brand, marginBottom: 14 }} />
+      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 64, letterSpacing: -1.5, color: '#fff', textShadow: '0 4px 24px rgba(0,0,0,.55)' }}>{name}</div>
+      <div style={{ fontFamily: MONO, fontSize: 26, letterSpacing: 3, color: '#e4d9ff', marginTop: 4, textShadow: '0 2px 12px rgba(0,0,0,.6)' }}>{role.toUpperCase()}</div>
+    </div>
+  );
+};
+
 // ---------- Transitions ----------
 /** Purple light sweep used as a light-based transition; peak at `at`. */
 export const LightSweep: React.FC<{ at: number; dur?: number; angle?: number }> = ({ at, dur = 16, angle = 115 }) => {

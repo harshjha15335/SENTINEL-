@@ -73,6 +73,19 @@ Detail: `reports/SKILL_AUDIT.md` and the per-skill JSON/Markdown in `reports/ski
 - **Gemini feature added.** The case page's Investigation panel shows "AI agent: google · gemini-3.1-flash-lite", and the AI status API reports configured: true. The agent works through read-only tools and cannot refund, contact anyone or change the case (app code). However, none of the 50 judge-demo cases holds a Gemini-generated run, only the rule-based fallback, and the read-only judge account cannot start one. The reel therefore labels the run shown honestly and never claims Gemini wrote it. No run was triggered and no credentials were used.
 - The duration grew from 120.0 s to 123.1 s: −58 frames from the Arjun trim, +150 frames for the Gemini shot. The score, mix and SRT were regenerated against the new timeline (Arjun caption now 23.85–25.90 s).
 
+## Revision 4 (character context + slower payments)
+- **Narrator voiceover (requested by the client, overriding the original "no AI narration" rule).** Five short lines introduce the characters and the problem. Each sits in a gap between dialogue lines and never overlaps one:
+  - 4.4 s "This is Ananya. She runs a small online store."
+  - 11.0 s "A big order just came in. But something about this payment looks unusual."
+  - 19.6 s "And she cannot check every payment by hand."
+  - 26.0 s "Arjun is a fraud analyst. He uses SENTINEL to find out why a payment looks risky."
+  - 1:55.3 "Now she knows which payments to check, and why."
+  Each line is shown as a NARRATOR subtitle and added to the SRT.
+- **Voice and licence:** offline Piper TTS (MIT) with the `en_US-ljspeech-high` voice, trained on the **public-domain** LJ Speech dataset. The Lessac voice was tried first and rejected: its data licence is research-only and excludes commercial use. The Ryan voice was rejected for being CC BY-NC-SA. Pronunciation was verified by transcribing every take with faster-whisper. "Arjun" is respelled "Arjune" for the voice. The last line says "she" because the voice mispronounces "Ananya" mid-sentence. A take that said "can check" instead of "can't" was caught and replaced with "cannot".
+- **Mix:** narration ducks the music the same way dialogue does. Measured levels are about −15 to −19.5 dB mean during narration against −15 to −19 dB during dialogue.
+- **Name and role tags:** "Ananya · Runs a small online store" appears as she is introduced; "Arjun · Fraud analyst" appears when he appears.
+- **Payments overlay slowed:** during "Wait, how am I supposed to check all of this?" the 16 cards that crossed the frame in about 1 s are now 12 cards. They drift slowly (about 4 s each) in two side columns that keep Ananya's face clear, then fade before the "Flags aren't answers" line.
+
 ## Known limitations
 - `m02_command_center` was captured at 432×768 and upscaled, so it is softer than the other mobile shots. d02/d04/d07 are 1440×900 captures (upscaled about 1.5×).
 - Dialogue lines are Gemini-generated voice performances, not recorded actors.

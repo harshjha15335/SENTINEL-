@@ -267,5 +267,43 @@
   92.6497,
   92.7397,
   92.8297
- ]
+ ],
+ "narration": [
+  {
+   "id": "N1",
+   "file": "narration/N_1.wav",
+   "at": 4.4,
+   "dur": 3.17,
+   "text": "This is Ananya. She runs a small online store."
+  },
+  {
+   "id": "N2",
+   "file": "narration/N_2.wav",
+   "at": 11.0,
+   "dur": 4.69,
+   "text": "A big order just came in. But something about this payment looks unusual."
+  },
+  {
+   "id": "N3",
+   "file": "narration/N_3.wav",
+   "at": 19.6,
+   "dur": 2.705,
+   "text": "And she cannot check every payment by hand."
+  },
+  {
+   "id": "N4",
+   "file": "narration/N_4.wav",
+   "at": 26.0,
+   "dur": 5.526,
+   "text": "Arjun is a fraud analyst. He uses SENTINEL to find out why a payment looks risky."
+  },
+  {
+   "id": "N5",
+   "file": "narration/N_5.wav",
+   "at": 115.317,
+   "dur": 2.879,
+   "text": "Now she knows which payments to check, and why."
+  }
+ ],
+ "narration_voice": "Piper TTS (MIT) · en_US-ljspeech-high, trained on the public-domain LJ Speech dataset"
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Sequence } from 'remotion';
-import { Finish, FontFaces, LightSweep, Flash } from './components';
+import { Finish, FontFaces, LightSweep, Flash, NarrationSub } from './components';
 import { Arjun, EndCard, Hook, LogoReveal, Order, Phone, Receipts, Resolution, Rewind, ScreenInsert } from './Story';
 import { Product, Intelligence, Control } from './Product';
 import TL from './timeline.json';
@@ -22,6 +22,12 @@ export const Reel: React.FC = () => (
     <S a={F.control} b={F.final} name="6 Control"><Control /></S>
     <S a={F.final} b={F.endcard} name="7 Resolution"><Resolution /></S>
     <S a={F.endcard} b={F.end} name="7b End"><EndCard /></S>
+    {/* narrator subtitles (voiceover is mixed into the soundtrack by scripts/mix.py) */}
+    {TL.narration.map((n) => (
+      <Sequence key={n.id} from={Math.round(n.at * 30)} durationInFrames={Math.round((n.dur + 0.35) * 30)} name={`Narration ${n.id}`}>
+        <NarrationSub at={0} out={Math.round((n.dur + 0.35) * 30)} text={n.text} />
+      </Sequence>
+    ))}
     {/* global transitions */}
     <Flash at={F.rewind} dur={6} color="#c9b6ff" max={0.7} />
     <Flash at={F.order} dur={8} color="#fff" max={0.6} />
