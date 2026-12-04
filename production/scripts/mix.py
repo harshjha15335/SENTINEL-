@@ -23,14 +23,14 @@ for d in TL['dialogue']:
         dia[i:j] += seg * env[:, None] * 1.6
         k0, k1 = int((d['at'] + a - d['srcStart'] - 0.25) * SR), int((d['at'] + b - d['srcStart'] + 0.3) * SR)
         duck[max(0, k0):min(N, k1)] = 1
-# narrator voiceover (offline Piper TTS, see reports); 'file' is relative to assets/audio
+# narrator voiceover (offline TTS, see reports); 'file' is relative to assets/audio
 import os
 NAR_DIR = os.path.join(os.path.dirname(os.path.abspath(OUT)))
 for n in TL.get('narration', []):
     seg = load(os.path.join(NAR_DIR, n['file']), 0, n['dur'] + 0.1)
     i = int(n['at'] * SR); j = min(N, i + len(seg)); seg = seg[: j - i]
     fade = int(0.03 * SR); env = np.ones(len(seg)); env[:fade] = np.linspace(0, 1, fade); env[-fade:] = np.linspace(1, 0, fade)
-    dia[i:j] += seg * env[:, None] * 1.9
+    dia[i:j] += seg * env[:, None] * n.get('gain', 1.9)
     duck[max(0, int((n['at'] - 0.25) * SR)):min(N, int((n['at'] + n['dur'] + 0.3) * SR))] = 1
 # smooth duck envelope (attack 120 ms, release 400 ms)
 sm = np.zeros(N); v = 0.0; a_c, r_c = np.exp(-1 / (0.12 * SR)), np.exp(-1 / (0.4 * SR))

@@ -1,309 +1,425 @@
 {
- "fps": 30,
- "duration": 123.0667,
- "bpm": 100,
- "frames": {
-  "hook": 0,
-  "rewind": 132,
-  "order": 161,
-  "phone": 347,
-  "receipts": 437,
-  "arjun": 677,
-  "screen": 829,
-  "logo": 919,
-  "product": 1007,
-  "intel": 2192,
-  "control": 2852,
-  "final": 3452,
-  "endcard": 3557,
-  "end": 3692
- },
- "cues": {
-  "hook": 0.0,
-  "rewind": 4.4,
-  "order": 5.3667,
-  "phone": 11.5667,
-  "receipts": 14.5667,
-  "arjun": 22.5667,
-  "screen": 27.6333,
-  "logo": 30.6333,
-  "product": 33.5667,
-  "intel": 73.0667,
-  "control": 95.0667,
-  "final": 115.0667,
-  "endcard": 118.5667,
-  "end": 123.0667
- },
- "dialogue": [
-  {
-   "id": "hook",
-   "src": "A_ananya_order.mp4",
-   "srcStart": 10.6,
-   "at": 0.0,
-   "speaker": "Ananya",
-   "lines": [
-    [
-     11.26,
-     14.5,
-     "Wait… why does this feel off?"
-    ]
-   ]
+  "fps": 30,
+  "duration": 123.0667,
+  "bpm": 100,
+  "frames": {
+    "hook": 0,
+    "rewind": 132,
+    "order": 161,
+    "phone": 347,
+    "receipts": 437,
+    "arjun": 677,
+    "screen": 829,
+    "logo": 919,
+    "product": 1007,
+    "intel": 2192,
+    "control": 2852,
+    "final": 3452,
+    "endcard": 3557,
+    "end": 3692
   },
-  {
-   "id": "order",
-   "src": "A_ananya_order.mp4",
-   "srcStart": 0.8,
-   "at": 5.3667,
-   "speaker": "Ananya",
-   "lines": [
-    [
-     3.16,
-     5.92,
-     "Another order? Today’s looking good!"
-    ]
-   ]
+  "cues": {
+    "hook": 0.0,
+    "rewind": 4.4,
+    "order": 5.3667,
+    "phone": 11.5667,
+    "receipts": 14.5667,
+    "arjun": 22.5667,
+    "screen": 27.6333,
+    "logo": 30.6333,
+    "product": 33.5667,
+    "intel": 73.0667,
+    "control": 95.0667,
+    "final": 115.0667,
+    "endcard": 118.5667,
+    "end": 123.0667
   },
-  {
-   "id": "receipts",
-   "src": "B_ananya_receipts.mp4",
-   "srcStart": 0.3,
-   "at": 14.5667,
-   "speaker": "Ananya",
-   "lines": [
-    [
-     2.38,
-     4.9,
-     "Wait, how am I supposed to check all of this?"
-    ]
-   ]
-  },
-  {
-   "id": "arjun",
-   "src": "C_arjun_sentinel.mp4",
-   "srcStart": 1.9333,
-   "at": 22.5667,
-   "speaker": "Arjun",
-   "lines": [
-    [
-     3.2,
-     4.98,
-     "That’s where Sentinel comes in."
-    ]
-   ]
-  }
- ],
- "whooshes": [
-  {
-   "t": 4.4,
-   "d": 0.5,
-   "f0": 3000,
-   "f1": 400,
-   "g": 0.35
-  },
-  {
-   "t": 5.367,
-   "d": 0.4,
-   "f0": 500,
-   "f1": 2500,
-   "g": 0.25
-  },
-  {
-   "t": 11.47,
-   "d": 0.55,
-   "f0": 400,
-   "f1": 5000,
-   "g": 0.5
-  },
-  {
-   "t": 14.567,
-   "d": 0.6,
-   "f0": 600,
-   "f1": 4000,
-   "g": 0.45,
-   "pan": 0.3
-  },
-  {
-   "t": 22.567,
-   "d": 0.9,
-   "f0": 300,
-   "f1": 2500,
-   "g": 0.4
-  },
-  {
-   "t": 33.5667,
-   "d": 0.6,
-   "f0": 500,
-   "f1": 4500,
-   "g": 0.5
-  },
-  {
-   "t": 40.5667,
-   "d": 0.45,
-   "f0": 700,
-   "f1": 4200,
-   "g": 0.42,
-   "pan": 0.4
-  },
-  {
-   "t": 46.5667,
-   "d": 0.45,
-   "f0": 400,
-   "f1": 4200,
-   "g": 0.42,
-   "pan": -0.4
-  },
-  {
-   "t": 52.8997,
-   "d": 0.45,
-   "f0": 700,
-   "f1": 4200,
-   "g": 0.42,
-   "pan": 0.4
-  },
-  {
-   "t": 59.8997,
-   "d": 0.45,
-   "f0": 400,
-   "f1": 4200,
-   "g": 0.42,
-   "pan": -0.4
-  },
-  {
-   "t": 66.5667,
-   "d": 0.45,
-   "f0": 700,
-   "f1": 4200,
-   "g": 0.42,
-   "pan": 0.4
-  },
-  {
-   "t": 55.6997,
-   "d": 0.4,
-   "f0": 800,
-   "f1": 5000,
-   "g": 0.35
-  },
-  {
-   "t": 106.0667,
-   "d": 0.45,
-   "f0": 600,
-   "f1": 4200,
-   "g": 0.42
-  },
-  {
-   "t": 111.0667,
-   "d": 0.45,
-   "f0": 600,
-   "f1": 4200,
-   "g": 0.42
-  },
-  {
-   "t": 115.0667,
-   "d": 1.0,
-   "f0": 300,
-   "f1": 2000,
-   "g": 0.35
-  },
-  {
-   "t": 80.0667,
-   "d": 0.45,
-   "f0": 500,
-   "f1": 3800,
-   "g": 0.4,
-   "pan": 0.2
-  },
-  {
-   "t": 85.0667,
-   "d": 0.45,
-   "f0": 500,
-   "f1": 3800,
-   "g": 0.4,
-   "pan": 0.2
-  },
-  {
-   "t": 87.7337,
-   "d": 0.45,
-   "f0": 500,
-   "f1": 3800,
-   "g": 0.4,
-   "pan": 0.2
-  },
-  {
-   "t": 91.7337,
-   "d": 0.45,
-   "f0": 500,
-   "f1": 3800,
-   "g": 0.4,
-   "pan": 0.2
-  },
-  {
-   "t": 101.0667,
-   "d": 0.45,
-   "f0": 600,
-   "f1": 4200,
-   "g": 0.42,
-   "pan": -0.3
-  }
- ],
- "clicks": [
-  45.7997
- ],
- "ticks": [
-  88.3997,
-  88.4797,
-  88.5597,
-  88.6397,
-  88.7197,
-  88.7997,
-  88.8797,
-  88.9597,
-  89.0397,
-  89.1197,
-  92.1997,
-  92.2897,
-  92.3797,
-  92.4697,
-  92.5597,
-  92.6497,
-  92.7397,
-  92.8297
- ],
- "narration": [
-  {
-   "id": "N1",
-   "file": "narration/N_1.wav",
-   "at": 4.4,
-   "dur": 3.17,
-   "text": "This is Ananya. She runs a small online store."
-  },
-  {
-   "id": "N2",
-   "file": "narration/N_2.wav",
-   "at": 11.0,
-   "dur": 4.69,
-   "text": "A big order just came in. But something about this payment looks unusual."
-  },
-  {
-   "id": "N3",
-   "file": "narration/N_3.wav",
-   "at": 19.6,
-   "dur": 2.705,
-   "text": "And she cannot check every payment by hand."
-  },
-  {
-   "id": "N4",
-   "file": "narration/N_4.wav",
-   "at": 26.0,
-   "dur": 5.526,
-   "text": "Arjun is a fraud analyst. He uses SENTINEL to find out why a payment looks risky."
-  },
-  {
-   "id": "N5",
-   "file": "narration/N_5.wav",
-   "at": 115.317,
-   "dur": 2.879,
-   "text": "Now she knows which payments to check, and why."
-  }
- ],
- "narration_voice": "Piper TTS (MIT) · en_US-ljspeech-high, trained on the public-domain LJ Speech dataset"
+  "dialogue": [
+    {
+      "id": "hook",
+      "src": "A_ananya_order.mp4",
+      "srcStart": 10.6,
+      "at": 0.0,
+      "speaker": "Ananya",
+      "lines": [
+        [
+          11.26,
+          14.5,
+          "Wait… why does this feel off?"
+        ]
+      ]
+    },
+    {
+      "id": "order",
+      "src": "A_ananya_order.mp4",
+      "srcStart": 0.8,
+      "at": 5.3667,
+      "speaker": "Ananya",
+      "lines": [
+        [
+          3.16,
+          5.92,
+          "Another order? Today’s looking good!"
+        ]
+      ]
+    },
+    {
+      "id": "receipts",
+      "src": "B_ananya_receipts.mp4",
+      "srcStart": 0.3,
+      "at": 14.5667,
+      "speaker": "Ananya",
+      "lines": [
+        [
+          2.38,
+          4.9,
+          "Wait, how am I supposed to check all of this?"
+        ]
+      ]
+    },
+    {
+      "id": "arjun",
+      "src": "C_arjun_sentinel.mp4",
+      "srcStart": 1.9333,
+      "at": 22.5667,
+      "speaker": "Arjun",
+      "lines": [
+        [
+          3.2,
+          4.98,
+          "That’s where Sentinel comes in."
+        ]
+      ]
+    }
+  ],
+  "whooshes": [
+    {
+      "t": 4.4,
+      "d": 0.5,
+      "f0": 3000,
+      "f1": 400,
+      "g": 0.35
+    },
+    {
+      "t": 5.367,
+      "d": 0.4,
+      "f0": 500,
+      "f1": 2500,
+      "g": 0.25
+    },
+    {
+      "t": 11.47,
+      "d": 0.55,
+      "f0": 400,
+      "f1": 5000,
+      "g": 0.5
+    },
+    {
+      "t": 14.567,
+      "d": 0.6,
+      "f0": 600,
+      "f1": 4000,
+      "g": 0.45,
+      "pan": 0.3
+    },
+    {
+      "t": 22.567,
+      "d": 0.9,
+      "f0": 300,
+      "f1": 2500,
+      "g": 0.4
+    },
+    {
+      "t": 33.5667,
+      "d": 0.6,
+      "f0": 500,
+      "f1": 4500,
+      "g": 0.5
+    },
+    {
+      "t": 40.5667,
+      "d": 0.45,
+      "f0": 700,
+      "f1": 4200,
+      "g": 0.42,
+      "pan": 0.4
+    },
+    {
+      "t": 46.5667,
+      "d": 0.45,
+      "f0": 400,
+      "f1": 4200,
+      "g": 0.42,
+      "pan": -0.4
+    },
+    {
+      "t": 52.8997,
+      "d": 0.45,
+      "f0": 700,
+      "f1": 4200,
+      "g": 0.42,
+      "pan": 0.4
+    },
+    {
+      "t": 59.8997,
+      "d": 0.45,
+      "f0": 400,
+      "f1": 4200,
+      "g": 0.42,
+      "pan": -0.4
+    },
+    {
+      "t": 66.5667,
+      "d": 0.45,
+      "f0": 700,
+      "f1": 4200,
+      "g": 0.42,
+      "pan": 0.4
+    },
+    {
+      "t": 55.6997,
+      "d": 0.4,
+      "f0": 800,
+      "f1": 5000,
+      "g": 0.35
+    },
+    {
+      "t": 106.0667,
+      "d": 0.45,
+      "f0": 600,
+      "f1": 4200,
+      "g": 0.42
+    },
+    {
+      "t": 111.0667,
+      "d": 0.45,
+      "f0": 600,
+      "f1": 4200,
+      "g": 0.42
+    },
+    {
+      "t": 115.0667,
+      "d": 1.0,
+      "f0": 300,
+      "f1": 2000,
+      "g": 0.35
+    },
+    {
+      "t": 80.0667,
+      "d": 0.45,
+      "f0": 500,
+      "f1": 3800,
+      "g": 0.4,
+      "pan": 0.2
+    },
+    {
+      "t": 85.0667,
+      "d": 0.45,
+      "f0": 500,
+      "f1": 3800,
+      "g": 0.4,
+      "pan": 0.2
+    },
+    {
+      "t": 87.7337,
+      "d": 0.45,
+      "f0": 500,
+      "f1": 3800,
+      "g": 0.4,
+      "pan": 0.2
+    },
+    {
+      "t": 91.7337,
+      "d": 0.45,
+      "f0": 500,
+      "f1": 3800,
+      "g": 0.4,
+      "pan": 0.2
+    },
+    {
+      "t": 101.0667,
+      "d": 0.45,
+      "f0": 600,
+      "f1": 4200,
+      "g": 0.42,
+      "pan": -0.3
+    }
+  ],
+  "clicks": [
+    45.7997
+  ],
+  "ticks": [
+    88.3997,
+    88.4797,
+    88.5597,
+    88.6397,
+    88.7197,
+    88.7997,
+    88.8797,
+    88.9597,
+    89.0397,
+    89.1197,
+    92.1997,
+    92.2897,
+    92.3797,
+    92.4697,
+    92.5597,
+    92.6497,
+    92.7397,
+    92.8297
+  ],
+  "narration": [
+    {
+      "id": "N1",
+      "file": "narration_v2/N1.wav",
+      "at": 4.4,
+      "dur": 2.739,
+      "gain": 1.0,
+      "text": "This is Ananya. She runs a small online store."
+    },
+    {
+      "id": "N2",
+      "file": "narration_v2/N2.wav",
+      "at": 11.0,
+      "dur": 4.054,
+      "gain": 1.0,
+      "text": "A big order just came in. But something about this payment looks unusual."
+    },
+    {
+      "id": "N3",
+      "file": "narration_v2/N3.wav",
+      "at": 19.6,
+      "dur": 2.2,
+      "gain": 1.0,
+      "text": "And she can't check every payment by hand."
+    },
+    {
+      "id": "N4",
+      "file": "narration_v2/N4.wav",
+      "at": 26.0,
+      "dur": 5.128,
+      "gain": 1.0,
+      "text": "Arjun is a fraud analyst. He uses SENTINEL to find out why a payment looks risky."
+    },
+    {
+      "id": "D1",
+      "file": "narration_v2/D1.wav",
+      "at": 33.9,
+      "dur": 4.668,
+      "gain": 1.0,
+      "text": "Here's that same payment, inside SENTINEL. The warning signs were there all along."
+    },
+    {
+      "id": "D2",
+      "file": "narration_v2/D2.wav",
+      "at": 40.9,
+      "dur": 4.763,
+      "gain": 1.0,
+      "text": "Anyone can try it with one click. No account, no password, just demo data.",
+      "y": 330
+    },
+    {
+      "id": "D3",
+      "file": "narration_v2/D3.wav",
+      "at": 46.9,
+      "dur": 4.667,
+      "gain": 1.0,
+      "text": "The Command Center puts the riskiest cases first, so the urgent ones get looked at sooner."
+    },
+    {
+      "id": "D4",
+      "file": "narration_v2/D4.wav",
+      "at": 53.2,
+      "dur": 4.701,
+      "gain": 1.0,
+      "text": "Every payment gets a risk score, and SENTINEL shows exactly what pushed that score up.",
+      "y": 330
+    },
+    {
+      "id": "D5",
+      "file": "narration_v2/D5.wav",
+      "at": 60.2,
+      "dur": 4.521,
+      "gain": 1.0,
+      "text": "But the score never blocks a payment. It only helps a person decide what to check."
+    },
+    {
+      "id": "D6",
+      "file": "narration_v2/D6.wav",
+      "at": 66.9,
+      "dur": 4.164,
+      "gain": 1.0,
+      "text": "The payment dossier lays out the whole story, so Arjun can check the facts.",
+      "y": 330
+    },
+    {
+      "id": "D7",
+      "file": "narration_v2/D7.wav",
+      "at": 73.5,
+      "dur": 4.433,
+      "gain": 1.0,
+      "text": "The model only learns from the past, and it's tested on payments it has never seen."
+    },
+    {
+      "id": "D8",
+      "file": "narration_v2/D8.wav",
+      "at": 80.4,
+      "dur": 3.662,
+      "gain": 1.0,
+      "text": "Three models were compared, and the validation data picked the winner."
+    },
+    {
+      "id": "D9",
+      "file": "narration_v2/D9.wav",
+      "at": 88.0,
+      "dur": 5.481,
+      "gain": 1.0,
+      "text": "It's all tested on synthetic data. And if the review limit is exceeded, SENTINEL says so."
+    },
+    {
+      "id": "D10",
+      "file": "narration_v2/D10.wav",
+      "at": 95.3,
+      "dur": 3.91,
+      "gain": 1.0,
+      "text": "Every financial action needs evidence, and a second person's approval.",
+      "y": 330
+    },
+    {
+      "id": "D11",
+      "file": "narration_v2/D11.wav",
+      "at": 101.1,
+      "dur": 5.043,
+      "gain": 1.0,
+      "text": "Gemini gathers the facts. But it can't refund, contact anyone, or change the case.",
+      "y": 330
+    },
+    {
+      "id": "D12",
+      "file": "narration_v2/D12.wav",
+      "at": 106.45,
+      "dur": 4.561,
+      "gain": 1.0,
+      "text": "Policy Lab tests new rules in shadow mode, without changing anything live.",
+      "y": 330
+    },
+    {
+      "id": "D13",
+      "file": "narration_v2/D13.wav",
+      "at": 111.4,
+      "dur": 3.228,
+      "gain": 1.0,
+      "text": "Refunds need approval, and PayPal stays in sandbox.",
+      "y": 1720
+    },
+    {
+      "id": "N5",
+      "file": "narration_v2/N5.wav",
+      "at": 115.45,
+      "dur": 2.743,
+      "gain": 1.0,
+      "text": "Now Ananya knows which payments to check, and why."
+    }
+  ],
+  "narration_voice": "Kokoro-82M (Apache-2.0 weights and voices) · voice af_heart · run offline with kokoro-onnx; names given as phonemes"
 }

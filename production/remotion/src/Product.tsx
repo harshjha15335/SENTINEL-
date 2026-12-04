@@ -65,7 +65,7 @@ export const Product: React.FC = () => {
         <MobileShot src="media/m02_command_center.mp4" startFrom={s(2.2)} playbackRate={1.6} zoom={[[0, 1.0], [100, 1.08], [190, 1.0]]} originY={30} />
         <Focus at={30} out={95} x={30} y={1525} w={1020} h={90} r={18} />
         <Callout at={36} out={100} x={540} y={300} align="center" width={900} tag="Review queue · synthetic demo" title="170 high-priority cases" sub="Highest priority and earliest due first" />
-        <Callout at={120} x={540} y={1600} align="center" width={900} title="Every case starts with the evidence." />
+        <Callout at={120} x={540} y={1400} align="center" width={900} title="Every case starts with the evidence." />
       </Shot>
       {/* P4 — Transactions table → payment dossier risk assessment */}
       <Shot from={P[3]} dur={P[4] - P[3]}>
@@ -85,7 +85,7 @@ export const Product: React.FC = () => {
       {/* P5 — risk assessment on mobile: the explanation bars, legible */}
       <Shot from={P[4]} dur={P[5] - P[4]} axis="y" inDir={1}>
         <MobileShot src="media/m03_risk_assessment.mp4" startFrom={s(1.4)} playbackRate={1.0} zoom={[[0, 1.06], [200, 1.0]]} originY={40} />
-         <Callout at={20} x={540} y={1620} align="center" width={900} tag="Shadow policy" title="Records the decision. Never blocks the payment." />
+         <Callout at={20} x={540} y={1360} align="center" width={900} tag="Shadow policy" title="Records the decision. Never blocks the payment." />
       </Shot>
       {/* P6 — the dossier: timeline + context */}
       <Shot from={P[5]} dur={P[6] - P[5]} outKind="none">
@@ -173,7 +173,7 @@ export const Control: React.FC = () => (
         b={<DesktopShot src="media/d11_settings_redacted.mp4" frameW={900} frameH={562} cy={-60} startFrom={s(0.8)} playbackRate={1} cam={[{ f: 0, s: 1.65, x: 900, y: 500, ry: 4 }, { f: 120, s: 1.75, x: 880, y: 520, ry: -2 }]} />}
       />
       <Callout at={10} x={80} y={760} width={700} tag="Guarded" title="Refunds need approval. Dispute submission disabled." />
-      <Callout at={22} x={1000} y={1560} align="right" width={640} tag="PayPal" title="Sandbox only." sub="Live PayPal mode intentionally unavailable" />
+      <Callout at={22} x={1000} y={1420} align="right" width={640} tag="PayPal" title="Sandbox only." sub="Live PayPal mode intentionally unavailable" />
     </Shot>
   </AbsoluteFill>
 );

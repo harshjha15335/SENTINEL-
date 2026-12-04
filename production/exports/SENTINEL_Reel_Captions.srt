@@ -1,35 +1,88 @@
 1
-00:00:00,660 --> 00:00:04,170
+00:00:00,660 --> 00:00:04,150
 ANANYA: Wait… why does this feel off?
 
 2
-00:00:04,400 --> 00:00:07,700
+00:00:04,400 --> 00:00:07,439
 NARRATOR: This is Ananya. She runs a small online store.
 
 3
-00:00:07,727 --> 00:00:10,757
+00:00:07,727 --> 00:00:10,737
 ANANYA: Another order? Today’s looking good!
 
 4
-00:00:11,000 --> 00:00:15,890
+00:00:11,000 --> 00:00:15,354
 NARRATOR: A big order just came in. But something about this payment looks unusual.
 
 5
-00:00:16,647 --> 00:00:19,437
+00:00:16,647 --> 00:00:19,417
 ANANYA: Wait, how am I supposed to check all of this?
 
 6
-00:00:19,600 --> 00:00:22,505
-NARRATOR: And she cannot check every payment by hand.
+00:00:19,600 --> 00:00:22,100
+NARRATOR: And she can't check every payment by hand.
 
 7
-00:00:23,850 --> 00:00:25,900
+00:00:23,833 --> 00:00:25,863
 ARJUN: That’s where Sentinel comes in.
 
 8
-00:00:26,000 --> 00:00:31,726
+00:00:26,000 --> 00:00:31,428
 NARRATOR: Arjun is a fraud analyst. He uses SENTINEL to find out why a payment looks risky.
 
 9
-00:01:55,317 --> 00:01:58,396
-NARRATOR: Now she knows which payments to check, and why.
+00:00:33,900 --> 00:00:38,868
+NARRATOR: Here's that same payment, inside SENTINEL. The warning signs were there all along.
+
+10
+00:00:40,900 --> 00:00:45,963
+NARRATOR: Anyone can try it with one click. No account, no password, just demo data.
+
+11
+00:00:46,900 --> 00:00:51,867
+NARRATOR: The Command Center puts the riskiest cases first, so the urgent ones get looked at sooner.
+
+12
+00:00:53,200 --> 00:00:58,201
+NARRATOR: Every payment gets a risk score, and SENTINEL shows exactly what pushed that score up.
+
+13
+00:01:00,200 --> 00:01:05,021
+NARRATOR: But the score never blocks a payment. It only helps a person decide what to check.
+
+14
+00:01:06,900 --> 00:01:11,364
+NARRATOR: The payment dossier lays out the whole story, so Arjun can check the facts.
+
+15
+00:01:13,500 --> 00:01:18,233
+NARRATOR: The model only learns from the past, and it's tested on payments it has never seen.
+
+16
+00:01:20,400 --> 00:01:24,362
+NARRATOR: Three models were compared, and the validation data picked the winner.
+
+17
+00:01:28,000 --> 00:01:33,781
+NARRATOR: It's all tested on synthetic data. And if the review limit is exceeded, SENTINEL says so.
+
+18
+00:01:35,300 --> 00:01:39,510
+NARRATOR: Every financial action needs evidence, and a second person's approval.
+
+19
+00:01:41,100 --> 00:01:46,410
+NARRATOR: Gemini gathers the facts. But it can't refund, contact anyone, or change the case.
+
+20
+00:01:46,450 --> 00:01:51,311
+NARRATOR: Policy Lab tests new rules in shadow mode, without changing anything live.
+
+21
+00:01:51,400 --> 00:01:54,928
+NARRATOR: Refunds need approval, and PayPal stays in sandbox.
+
+22
+00:01:55,450 --> 00:01:58,493
+NARRATOR: Now Ananya knows which payments to check, and why.
+

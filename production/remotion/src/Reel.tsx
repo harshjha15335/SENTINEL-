@@ -25,7 +25,7 @@ export const Reel: React.FC = () => (
     {/* narrator subtitles (voiceover is mixed into the soundtrack by scripts/mix.py) */}
     {TL.narration.map((n) => (
       <Sequence key={n.id} from={Math.round(n.at * 30)} durationInFrames={Math.round((n.dur + 0.35) * 30)} name={`Narration ${n.id}`}>
-        <NarrationSub at={0} out={Math.round((n.dur + 0.35) * 30)} text={n.text} />
+        <NarrationSub at={0} out={Math.round((n.dur + 0.35) * 30)} text={n.text} y={(n as { y?: number }).y} />
       </Sequence>
     ))}
     {/* global transitions */}

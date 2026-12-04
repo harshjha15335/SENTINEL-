@@ -21,7 +21,7 @@ All values above were measured with `ffprobe` / `ls` on the delivered files (not
 
 **Website recordings (own captures of the staging site via the read-only judge demo):** d01 landing story, d02 login → app, d04 transactions + drawer, d05 model page, d06 investigation workbench, d07 Policy Lab, d09 refunds/disputes, d11 settings (redacted), d12 payment dossier, d13 AI investigation panel, m02 command center, m03 risk assessment, m04 model. Not used: d03 and m05 (covered by other shots). See `website-feature-map.md`.
 
-**Audio:** original procedural score + SFX (`scripts/score.py`, numpy/scipy, 100 BPM, cue-locked to `timeline.json`), mixed with the original Gemini dialogue (`scripts/mix.py`). No stock music, no TTS or AI narration.
+**Audio:** original procedural score + SFX (`scripts/score.py`, numpy/scipy, 100 BPM, cue-locked to `timeline.json`), mixed with the original Gemini dialogue (`scripts/mix.py`). No stock music. Narrator voiceover added at the client's request (Kokoro-82M, Apache-2.0; see Revision 5).
 **Fonts:** Manrope and JetBrains Mono (SIL OFL). **Logo:** captured from the live site DOM. No new logo was generated.
 
 ## Scene timeline (30 fps)
@@ -86,6 +86,23 @@ Detail: `reports/SKILL_AUDIT.md` and the per-skill JSON/Markdown in `reports/ski
 - **Name and role tags:** "Ananya · Runs a small online store" appears as she is introduced; "Arjun · Fraud analyst" appears when he appears.
 - Final file after revision 4: 123.067 s, 3692 frames, 1080×1920, 30 fps, yuv420p, AAC 48 kHz, 30.4 MB; −17.0 LUFS integrated, −1.1 dBTP true peak; blackdetect clean.
 - **Payments overlay slowed:** during "Wait, how am I supposed to check all of this?" the 16 cards that crossed the frame in about 1 s are now 12 cards. They drift slowly (about 4 s each) in two side columns that keep Ananya's face clear, then fade before the "Flags aren't answers" line.
+
+## Revision 5 (new narrator voice, narration through the website demo)
+- **Client feedback:** the Piper voice sounded too synthetic, said "Ananya" oddly, and went silent during the website demo.
+- **New voice:** Kokoro-82M, run offline through `kokoro-onnx`, voice `af_heart`. The model weights and voice packs are Apache-2.0 (hexgrad/Kokoro-82M model card; ONNX export from onnx-community/Kokoro-82M-v1.0-ONNX). It replaces Piper/LJSpeech entirely.
+- **Names given as phonemes.** espeak rendered "Ananya" as /ænˈænjə/ ("an-AN-ya"). The script swaps in /ənˈʌnjɑː/ ("uh-NUN-yaa"), and Arjun becomes /ˈɑːɹdʒʊn/. The previous workarounds ("Arjune", "she" instead of the name, "cannot") were removed, and the final line now says "Now Ananya knows…".
+- **18 lines (was 5).** 13 new lines narrate the website demo, one or two per scene, and every one restates what the screen or the app code shows:
+  - Product: same payment in SENTINEL; one-click demo; Command Center ordering; risk score + SHAP; score never blocks a payment; payment dossier.
+  - Intelligence: past-only training; three models compared on validation; synthetic data, and the review-cap warning.
+  - Control: approvals for financial actions; Gemini's read-only limits; Policy Lab shadow mode; refunds need approval and PayPal stays in sandbox.
+  - No line overlaps dialogue or another line; the smallest gap is 0.28 s.
+- **Clarity check:** every take was transcribed with faster-whisper (small) and matched its script word for word, both names included.
+- **Level:** each take was compressed, then loudness-normalised (ffmpeg loudnorm, −14 LUFS, −1.5 dBTP) and mixed at gain 1.0. Narration RMS is about 0.22, against about 0.20 for the Gemini dialogue.
+- **Captions:**
+  - On-screen NARRATOR captions move above the browser card in desktop scenes, so they never cover the callouts.
+  - Three callouts were moved up to make room: Command Center, Shadow policy and PayPal sandbox.
+  - The SRT is generated from `timeline.json` by `scripts/make_srt.py` (22 cues).
+- Final file after revision 5: RESULT_PENDING
 
 ## Known limitations
 - `m02_command_center` was captured at 432×768 and upscaled, so it is softer than the other mobile shots. d02/d04/d07 are 1440×900 captures (upscaled about 1.5×).
