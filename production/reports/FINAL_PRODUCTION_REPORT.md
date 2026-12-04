@@ -3,8 +3,8 @@
 ## Deliverables (all in `production/exports/` unless noted)
 | File | Status |
 |---|---|
-| `SENTINEL_Final_Reel.mp4` | **30,438,291 bytes (30.4 MB / 29.0 MiB) ≤ 32 MB** · 123.067 s · 1080×1920 · 30/1 fps · 3692 frames · H.264 High · yuv420p · AAC-LC 48 kHz stereo 160 kb/s · two-pass 1800 kb/s video · faststart |
-| `SENTINEL_Final_Reel_Master.mp4` | 182,660,059 bytes · 123.067 s · 1080×1920 · 30 fps · H.264 High CRF 12 · yuv420p (TV range) · AAC 48 kHz 320 kb/s |
+| `SENTINEL_Final_Reel.mp4` | **30,369,648 bytes (30.4 MB / 29.0 MiB) ≤ 32 MB** · 123.067 s · 1080×1920 · 30/1 fps · 3692 frames · H.264 High · yuv420p · AAC-LC 48 kHz stereo 160 kb/s · two-pass 1800 kb/s video · faststart |
+| `SENTINEL_Final_Reel_Master.mp4` | 166,165,734 bytes · 123.067 s · 1080×1920 · 30 fps · H.264 High CRF 12 · yuv420p (TV range) · AAC 48 kHz 320 kb/s |
 | `SENTINEL_Reel_Thumbnail.png` | 1080×1920, frame at 13.4 s ("A good day… or a bad payment?" phone POV) |
 | `SENTINEL_Reel_Captions.srt` | 4 dialogue cues (speaker-labelled); the same captions are burned into the video |
 | Editable project | `production/remotion/` (Remotion 4.0.380; `npm i && npm run studio`; media in `public/media/` is gitignored, rebuilt from `assets/processed` + `website-recordings/raw`) |
@@ -69,11 +69,12 @@ Detail: `reports/SKILL_AUDIT.md` and the per-skill JSON/Markdown in `reports/ski
 ## Revision 2 (review feedback)
 - **Arjun jump cut removed.** The Gemini source `bec6a50d` contains its own hard cut at 1.92 s (a turning shot, then a new angle). The reel now starts the clip at 1.93 s; the scene detector finds no cut inside the shot.
 - **Website shown in landscape.** Every desktop recording now plays as a full 16:10 browser window (1040×650 with a browser bar) inside the 9:16 frame, so the whole page is visible, with gentle push-ins (≤1.6×) instead of tall crops.
+- **Revision 3 (no cropping):** a 1-frame-per-second sweep of every website shot found content cut off wherever the camera pushed in: the landing headline, the login hero, the 46.8% drawer, the dossier, the Gemini panel, the Policy Lab sidebar and mobile titles. Website content is now never zoomed. Every desktop and mobile screen shows the full page, and motion scales the whole card (0.96–1.0) instead. Split-screen cards were reduced to 900×562 so both labels fit inside the frame. A re-sweep of the final file confirmed no screen is cropped. `freezedetect` reports one 1.57 s still at 63.9 s; this is the mobile recording's own pause on the risk-assessment page, not a render fault.
 - **Gemini feature added.** The case page's Investigation panel shows "AI agent: google · gemini-3.1-flash-lite", and the AI status API reports configured: true. The agent works through read-only tools and cannot refund, contact anyone or change the case (app code). However, none of the 50 judge-demo cases holds a Gemini-generated run, only the rule-based fallback, and the read-only judge account cannot start one. The reel therefore labels the run shown honestly and never claims Gemini wrote it. No run was triggered and no credentials were used.
 - The duration grew from 120.0 s to 123.1 s: −58 frames from the Arjun trim, +150 frames for the Gemini shot. The score, mix and SRT were regenerated against the new timeline (Arjun caption now 23.85–25.90 s).
 
 ## Known limitations
 - `m02_command_center` was captured at 432×768 and upscaled, so it is softer than the other mobile shots. d02/d04/d07 are 1440×900 captures (upscaled about 1.5×).
 - Dialogue lines are Gemini-generated voice performances, not recorded actors.
-- Landscape website cards trade text size for full-page context; fine print is not legible on a phone, but headings, scores and badges are.
+- Landscape website cards trade text size for full-page context (no zoom). Fine print is not legible on a phone, but headings, scores and badges are, and callouts carry the key message.
 - Kinetic captions in the Intelligence act are on-screen design text, not spoken narration.
